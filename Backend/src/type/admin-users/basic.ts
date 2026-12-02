@@ -1,5 +1,5 @@
 import { Pool } from 'pg'
-import { ContextUserInfo } from './adminUser.mutation.js'
+import { ContextUserInfo } from './mutation.js'
 import type {
     Request,
     Response as ExpressResponse,

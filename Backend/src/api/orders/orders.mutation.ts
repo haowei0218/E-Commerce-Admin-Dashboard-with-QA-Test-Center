@@ -1,10 +1,10 @@
 import { create } from "node:domain";
-import { ServerContext } from "../../type/admin-users/adminUsers.base..js";
-import { orderPayload, updateOrderNotePayload, updateOrderRecipientPayload, updateOrderStatusPayload, updatePaymentStatusPayload, updateShippingStatusPayload } from "../../type/orders/orders.base.js";
+import { ServerContext } from "../../type/admin-users/basic.js";
+import { orderPayload, updateOrderNotePayload, updateOrderRecipientPayload, updateOrderStatusPayload, updatePaymentStatusPayload, updateShippingStatusPayload } from "../../type/orders/basic.js";
 import { createActivityLog } from "../../utils/activity-log.js";
 import { createOrder, updateOrderRecipient, updateOrderStatus, updatePaymentStatus, updateShippingStatus, updateOrderNote, fetchOrderById } from "../../utils/orders.js";
 import { createOrderEvent } from "../../utils/order-event.js";
-import { OrderEventMap, OrderPaymentEventMap, OrderShippingEventMap } from "../../type/order-event/orderEvent.base.type.js";
+import { OrderEventMap, OrderPaymentEventMap, OrderShippingEventMap } from "../../type/order-event/basic.js";
 import { requestAuth, requestPermission } from "../../auth.js";
 
 export const OrdersMutationResolvers = {

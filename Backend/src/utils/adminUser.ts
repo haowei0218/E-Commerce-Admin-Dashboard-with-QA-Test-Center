@@ -5,7 +5,7 @@ import {
   GetUserByIdResponse,
   GetUserByPropertiesResponse,
   getUserByPropertiesPayload,
-} from '../type/admin-users/adminUser.query.js'
+} from '../type/admin-users/query.js'
 import { GraphQLError } from 'graphql'
 import bcrypt from 'bcrypt'
 import jwt from 'jsonwebtoken'
@@ -21,8 +21,8 @@ import {
   updateMyProfilePayload,
   updateMyProfileResponse,
   setAdminUserRoleResponse,
-} from '../type/admin-users/adminUser.mutation.js'
-import { RoleCode, ServerContext } from '../type/admin-users/adminUsers.base..js'
+} from '../type/admin-users/mutation.js'
+import { RoleCode, ServerContext } from '../type/admin-users/basic.js'
 import { requestPermission, requestAuth } from '../auth.js'
 import { rolePermissions } from '../type/role-permissions/role_permissions.base.js'
 

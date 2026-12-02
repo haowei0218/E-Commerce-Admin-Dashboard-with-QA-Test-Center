@@ -1,4 +1,4 @@
-import { ServerContext } from "../../type/admin-users/adminUsers.base..js"
+import { ServerContext } from "../../type/admin-users/basic.js"
 import { getOrderEvent } from "../../utils/order-event.js"
 export const OrderEventQueryResolvers = {
     Query: {

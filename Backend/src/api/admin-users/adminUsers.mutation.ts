@@ -1,5 +1,5 @@
-import { ServerContext } from "../../type/admin-users/adminUsers.base..js"
-import { changePasswordPayload, StatusPayload, UserInformation, updateMyProfilePayload } from "../../type/admin-users/adminUser.mutation.js"
+import { ServerContext } from "../../type/admin-users/basic.js"
+import { changePasswordPayload, StatusPayload, UserInformation, updateMyProfilePayload } from "../../type/admin-users/mutation.js"
 import { setAdminUserStatus, createAdminUser, adminUserLogout, changePassword, updateMyProfile, setAdminUserRole } from "../../utils/adminUser.js"
 import { createActivityLog } from "../../utils/activity-log.js"
 import { requestAuth, requestPermission } from "../../auth.js"

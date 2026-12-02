@@ -1,6 +1,6 @@
-import { accountStatus, userLoginPayload } from "../../type/admin-users/adminUser.query.js";
+import { accountStatus, userLoginPayload } from "../../type/admin-users/query.js";
 import { getAdminUserById, getAdminUserByProperties, getAdminUsers, getAdminUserStatistics, getAdminUserTimeLine, userLogin } from "../../utils/adminUser.js";
-import { ServerContext } from "../../type/admin-users/adminUsers.base..js";
+import { ServerContext } from "../../type/admin-users/basic.js";
 import { createActivityLog } from "../../utils/activity-log.js";
 import { updateUserLoginAt } from "../../utils/adminUser.js";
 

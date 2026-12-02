@@ -7,8 +7,10 @@ import { OrdersQueryResolvers } from './orders/orders.query.js';
 import { OrderEventQueryResolvers } from './order-event/orderEvent.query.js';
 import { ProductsQueryResolvers } from './products/products.query.js';
 import { ProductsMutationResolvers } from './products/products.mutation.js';
+import { CustomerMutationResolvers } from './customer/customer.mutation.js';
+import { CustomerQueryResolvers } from './customer/customer.query.js';
 
 
 export const MergeAllResolvers = mergeResolvers([
-  UsersMutationResolvers, UsersQueryResolvers, ActivityLogsQueryResolvers, OrdersMutationResolvers, OrdersQueryResolvers, OrderEventQueryResolvers, ProductsQueryResolvers, ProductsMutationResolvers
-])
+  UsersMutationResolvers, UsersQueryResolvers, ActivityLogsQueryResolvers, OrdersMutationResolvers, OrdersQueryResolvers, OrderEventQueryResolvers, ProductsQueryResolvers, ProductsMutationResolvers,
+  CustomerMutationResolvers, CustomerQueryResolvers])

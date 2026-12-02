@@ -1,4 +1,5 @@
 import { adminUserProfile, CreateAdminUserPayload, GetAdminUserByPropertiesPayload, UserLoginPayload } from './admin-users/adminUser.type'
+import { fetchCustomerPayload } from './customers/basic.type'
 import { orderFilterPayload, updateOrderNotePayload, updateOrderStatusPayload, updatePaymentStatusPayload, updateShippingStatusPayload } from './orders/base.type'
 import { filterProductPayload, productPayload, updateProductDetailsPayload, updateProductStatusPayload } from './products/products.base'
 
@@ -33,6 +34,7 @@ export type APIPayload = {
   GetAdminUserStatistics: {}
   GetOrdersStatistics: {}
   GetProductsStatistics: {}
+  GetCustomers: { input: fetchCustomerPayload }
 
 
 }

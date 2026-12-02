@@ -1,4 +1,4 @@
-import { user } from "./adminUsers.base..js"
+import { user } from "./basic.js"
 
 export type roleCode = 'Admin' | 'Manager' | 'Staff' | 'Viewer' | 'QA' | 'Developer'
 export type accountStatus = 'Inactive' | "Active"

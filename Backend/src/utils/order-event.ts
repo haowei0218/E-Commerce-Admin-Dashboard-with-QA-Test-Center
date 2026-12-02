@@ -1,5 +1,5 @@
-import { ServerContext } from "../type/admin-users/adminUsers.base..js";
-import { orderEventPayload, orderEventResponse, statusType } from "../type/order-event/orderEvent.base.type.js";
+import { ServerContext } from "../type/admin-users/basic.js";
+import { orderEventPayload, orderEventResponse, statusType } from "../type/order-event/basic.js";
 
 export async function getOrderEvent(orderId: string, context: ServerContext) {
     const response = await context.db.query('select * from order_events where order_id=$1 ORDER BY created_at ASC', [orderId])

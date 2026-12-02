@@ -1,5 +1,5 @@
-import { filterProductPayload } from "../../type/products/products.base.js";
-import { ServerContext } from "../../type/admin-users/adminUsers.base..js";
+import { filterProductPayload } from "../../type/products/basic.js";
+import { ServerContext } from "../../type/admin-users/basic.js";
 import { fetchProductById, fetchProducts, fetchProductsStatistics } from "../../utils/products.js";
 export const ProductsQueryResolvers = {
     Query: {

@@ -3,6 +3,7 @@ import { orderEventResponse, } from './order-event/base.type'
 import { getAllOrdersResponse, getOrdersResponse, getOrderByIdResponse, updateOrderStatusResponse, updatePaymentStatusResponse, updateShippingStatusResponse, updateOrderNoteResponse, GetOrdersStatisticsResponse } from './orders/base.type'
 import { productResponse, getProductsResponse, createImageUrlToken, updateProductDetailsResponse, getProductByIdResponse, updateProductStatusResponse, getProductsStatisticsResponse } from './products/products.base'
 import { activityLogResponse } from './acitve-log/activitylog.base'
+import { fetchCustomerPayload, fetchCustomersResponse } from './customers/basic.type'
 export type Response = {
   UserLogin: UserLoginResponse
   GetUsers: GetUsersResponse
@@ -34,5 +35,7 @@ export type Response = {
   GetAdminUserStatistics: GetAdminUserStatisticsResponse
   GetOrdersStatistics: GetOrdersStatisticsResponse
   GetProductsStatistics: getProductsStatisticsResponse
+  GetCustomers: fetchCustomersResponse
+
 
 }

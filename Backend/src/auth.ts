@@ -1,6 +1,6 @@
 import jwt, { JwtPayload } from 'jsonwebtoken'
-import { ServerContext } from './type/admin-users/adminUsers.base..js'
-import { ContextUserInfo } from './type/admin-users/adminUser.mutation.js'
+import { ServerContext } from './type/admin-users/basic.js'
+import { ContextUserInfo } from './type/admin-users/mutation.js'
 import { errorMap, throwGraphqlError } from './utils/error.js'
 import { RolePermission } from './type/role-permissions/role_permissions.base.js'
 import { ZodType } from 'zod'

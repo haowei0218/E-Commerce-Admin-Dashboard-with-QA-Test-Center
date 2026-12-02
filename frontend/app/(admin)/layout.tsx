@@ -9,6 +9,7 @@ import { IoMdSettings } from 'react-icons/io'
 import { HiDocumentReport } from 'react-icons/hi'
 import { TfiLayoutMediaCenterAlt } from 'react-icons/tfi'
 import { IoLogOutOutline } from 'react-icons/io5'
+import { RiCustomerServiceFill } from "react-icons/ri";
 const sidebarIconStyle = 'text-2xl'
 export const navigationBarList = [
   {
@@ -30,6 +31,11 @@ export const navigationBarList = [
     sidebarName: 'Products',
     sidebarIcon: <AiFillFile className={sidebarIconStyle} />,
     route: '/products',
+  },
+  {
+    sidebarName: 'Customer',
+    sidebarIcon: <RiCustomerServiceFill className={sidebarIconStyle} />,
+    route: '/customer',
   },
   {
     sidebarName: 'Test Center',

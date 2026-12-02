@@ -1,5 +1,5 @@
-import { ServerContext } from "../../type/admin-users/adminUsers.base..js";
-import { orderFilterPayload } from "../../type/orders/orders.base.js";
+import { ServerContext } from "../../type/admin-users/basic.js";
+import { orderFilterPayload } from "../../type/orders/basic.js";
 import { fetchOrders, fetchOrderById, fetchAllOrders, fetchOrdersStatistics } from "../../utils/orders.js";
 
 export const OrdersQueryResolvers = {

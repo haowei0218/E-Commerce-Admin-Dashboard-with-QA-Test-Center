@@ -1,5 +1,5 @@
 import { activelogsPayload } from "../../type/active-log/activitylog.base.js";
-import { ServerContext } from "../../type/admin-users/adminUsers.base..js";
+import { ServerContext } from "../../type/admin-users/basic.js";
 import { getActivityLogs } from "../../utils/activity-log.js";
 
 export const ActivityLogsQueryResolvers = {

@@ -1,7 +1,7 @@
 import { create } from "node:domain";
 import { createProductResponse } from "../../schema/products/product.type.js";
-import { ServerContext } from "../../type/admin-users/adminUsers.base..js";
-import { productPayload, productResponse, updateProductDetailsPayload, updateProductStatusPayload } from "../../type/products/products.base.js";
+import { ServerContext } from "../../type/admin-users/basic.js";
+import { productPayload, productResponse, updateProductDetailsPayload, updateProductStatusPayload } from "../../type/products/basic.js";
 import { createActivityLog } from "../../utils/activity-log.js";
 import { createProductImageUploadUrl, createSingleProduct, fetchProductById, updateProductDetails, updateProductStatus } from "../../utils/products.js";
 import { requestAuth } from "../../auth.js";

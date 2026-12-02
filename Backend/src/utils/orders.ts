@@ -1,10 +1,10 @@
 import { randomUUID } from "node:crypto";
 import { requestAuth } from "../auth.js";
-import { ServerContext } from "../type/admin-users/adminUsers.base..js";
-import { getOrdersResponse, getOrderStatusResposne, order, orderPayload, orderResponse, orderStatusTransitions, paymentStatusTransitions, shippingStatusTransitions, updateOrderNotePayload, updateOrderNoteResponse, updateOrderRecipientPayload, updateOrderRecipientResponse, updateOrderStatusPayload, updateOrderStatusResponse, updatePaymentStatusPayload, updatePaymentStatusResponse, updateShippingStatusPayload, updateShippingStatusResponse } from "../type/orders/orders.base.js";
+import { ServerContext } from "../type/admin-users/basic.js";
+import { getOrdersResponse, getOrderStatusResposne, order, orderPayload, orderResponse, orderStatusTransitions, paymentStatusTransitions, shippingStatusTransitions, updateOrderNotePayload, updateOrderNoteResponse, updateOrderRecipientPayload, updateOrderRecipientResponse, updateOrderStatusPayload, updateOrderStatusResponse, updatePaymentStatusPayload, updatePaymentStatusResponse, updateShippingStatusPayload, updateShippingStatusResponse } from "../type/orders/basic.js";
 import { RolePermission, rolePermissions } from "../type/role-permissions/role_permissions.base.js";
 import { throwGraphqlError } from "./error.js";
-import { orderFilterPayload } from "../type/orders/orders.base.js";
+import { orderFilterPayload } from "../type/orders/basic.js";
 
 
 export function createParameters(count: number) {

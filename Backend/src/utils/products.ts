@@ -1,6 +1,6 @@
 import { requestAuth } from "../auth.js";
-import { ServerContext } from "../type/admin-users/adminUsers.base..js";
-import { filterProductPayload, productPayload, productResponse, productStatus, updateProductDetailsPayload } from "../type/products/products.base.js";
+import { ServerContext } from "../type/admin-users/basic.js";
+import { filterProductPayload, productPayload, productResponse, productStatus, updateProductDetailsPayload } from "../type/products/basic.js";
 import { throwGraphqlError } from "./error.js";
 import { supabaseClient } from '../supabaseClient.js'
 import { randomUUID } from "node:crypto"

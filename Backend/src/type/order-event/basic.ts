@@ -1,4 +1,4 @@
-import { orderStatus, paymentStatus, shippingStatus } from "../orders/orders.base.js"
+import { orderStatus, paymentStatus, shippingStatus } from "../orders/basic.js"
 
 export type orderEvent<T extends keyof statusType> = {
     id: string

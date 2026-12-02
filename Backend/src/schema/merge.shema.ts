@@ -12,6 +12,9 @@ import { orderEventQuery } from './order-event/orderEvent.query.js'
 import { mergeProductTypeDefs } from './products/product.type.js'
 import { productQuery } from './products/product.query.js'
 import { productMutation } from './products/product.mutation.js'
+import { MergeCustomersTypeDefs } from './customer/customer.type.js'
+import { CustomerQueryDefs } from './customer/customer.query.js'
+import { CustomerMutationDefs } from './customer/customer.mutation.js'
 
-export const mergeSchema = mergeTypeDefs([mergeUserTypeDefs, UserQueryDefs, UsersMutationDefs, ActivityLogQueryDefs, mergeActivityLogsTypedefs, OrdersMutation, mergeOrderTypeSchema, OrdersQuery, mergeOrderEventSchema, orderEventQuery, mergeProductTypeDefs, productQuery, productMutation])
+export const mergeSchema = mergeTypeDefs([mergeUserTypeDefs, UserQueryDefs, UsersMutationDefs, ActivityLogQueryDefs, mergeActivityLogsTypedefs, OrdersMutation, mergeOrderTypeSchema, OrdersQuery, mergeOrderEventSchema, orderEventQuery, mergeProductTypeDefs, productQuery, productMutation, MergeCustomersTypeDefs, CustomerQueryDefs, CustomerMutationDefs])
 
