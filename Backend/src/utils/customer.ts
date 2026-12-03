@@ -31,9 +31,13 @@ export async function updateCustomerStatus(input: updateCustomerStatusPayload, c
 
 
 export async function fetchCustomers(input: fetchCustomerPayload, context: ServerContext) {
+    const keyword = input.keyword ?? null
+    const status = input.status === 'All' ? null : input.status
     const page = input.page > 0 ? input.page : 1
     const pageSize = input.pageSize > 0 ? input.pageSize : 1
     const offset = (page - 1) * input.pageSize
+    const start = input.dateRange?.from
+    const end = input.dateRange?.to
     const result = await context.db.query(`SELECT *
     FROM customers
     WHERE
@@ -47,9 +51,17 @@ export async function fetchCustomers(input: fetchCustomerPayload, context: Serve
         $2::text IS NULL
         OR status = $2
       )
+       AND (
+        $5::timestamptz IS NULL
+        OR created_at >= $5
+    )
+    AND (
+        $6::timestamptz IS NULL
+        OR created_at < $6
+    )
     ORDER BY created_at DESC
     LIMIT $3
-    OFFSET $4`, [input.keyword, input.status, pageSize, offset])
+    OFFSET $4`, [keyword, status, pageSize, offset, start, end])
 
     const totalCount = await context.db.query(`
         SELECT COUNT(*) AS total_count
@@ -64,12 +76,55 @@ export async function fetchCustomers(input: fetchCustomerPayload, context: Serve
       AND (
         $2::text IS NULL
         OR status = $2
-      )`, [input.keyword, input.status])
+      )
+        AND (
+        $3::timestamptz IS NULL
+        OR created_at >= $3
+    )
+    AND (
+        $4::timestamptz IS NULL
+        OR created_at < $4
+    )`, [keyword, status, start, end])
 
     console.log('count :', totalCount.rows[0].total_count)
 
     return {
         data: result.rows ?? [],
         totalCount: totalCount.rows[0].total_count
+    }
+}
+
+export async function fetchCustomersStatistics(context: ServerContext) {
+    const result = await context.db.query(`
+        SELECT 
+            COUNT(*) AS total_customers,
+
+            COUNT(*) FILTER (
+                WHERE status = 'active'
+            ) AS active_customers,
+
+            COUNT(*) FILTER (
+                WHERE status = 'inactive'
+            ) AS inactive_customers,
+
+            COUNT(*) FILTER (
+                WHERE (created_at AT TIME ZONE 'Asia/Taipei')::date
+                    = (NOW() AT TIME ZONE 'Asia/Taipei')::date
+            ) AS today_registered_customers
+            FROM customers;    
+    `)
+
+    return {
+        total_customers: result.rows[0].total_customers,
+        active_customers: result.rows[0].active_customers,
+        inactive_customers: result.rows[0].inactive_customers,
+        today_registered_customers: result.rows[0].today_registered_customers
+    }
+}
+
+export async function fetchCustomerById(id: string, context: ServerContext) {
+    const result = await context.db.query(`SELECT id , name , email , phone , status , created_at,updated_at from customers where id=$1`, [id])
+    return {
+        result: result.rows[0]
     }
 }

@@ -188,6 +188,23 @@ export const getOrdersStatisticsResponse = gql`
 
 `
 
+export const fetchOrderByCustomerIdResponse = gql`
+    type fetchOrderByCustomerIdResponse{
+        orders:[OrderDetails]
+    }
+
+`
+
+export const fetchOrderStatisticsByCustomerResponse = gql`
+    type fetchOrderStatisticsByCustomerResponse{
+        total_orders:Int
+        total_spent:Int
+        avg_price:Int
+        last_order_date:String
+    }
+`
+
+
 export const mergeOrderTypeSchema = mergeTypeDefs([
     OrderSchema,
     OrderInput,
@@ -206,5 +223,7 @@ export const mergeOrderTypeSchema = mergeTypeDefs([
     updateOrderNoteInput,
     updateOrderNoteResponse,
     getAllOrdersResponse,
-    getOrdersStatisticsResponse
+    getOrdersStatisticsResponse,
+    fetchOrderByCustomerIdResponse,
+    fetchOrderStatisticsByCustomerResponse
 ])

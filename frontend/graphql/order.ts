@@ -312,3 +312,57 @@ query GetOrdersStatistics {
   }
 }
 `
+
+export const GET_ORDERS_BY_CUSTOMER_ID = /* GraphQL */`
+query GetOrderByCustomerId($id: String) {
+  getOrderByCustomerId(id: $id) {
+    orders {
+      id
+      order_number
+      customer_id
+      shipping_fee
+      total_amount
+      order_status
+      payment_status
+      shipping_status
+      recipient_name
+      recipient_phone
+      shipping_city
+      shipping_district
+      shipping_address
+      shipping_zip_code
+      note
+      paid_at
+      completed_at
+      cancelled_at
+      cancel_reason
+      created_at
+      updated_at
+      payment_method
+      order_items {
+        id
+        order_id
+        product_id
+        sku
+        product_name
+        product_image_url
+        purchase_quantity
+        price
+        total_amount
+        created_at
+      }
+    }
+  }
+}
+`
+
+export const GET_ORDERS_STATISTICS_BY_CUSTOMER_ID = /* GraphQL */`
+query GetOrderStatisticsByCustomerId($id: String) {
+  getOrderStatisticsByCustomerId(id: $id) {
+    total_orders
+    total_spent
+    avg_price
+    last_order_date
+  }
+}
+`

@@ -33,9 +33,9 @@ export const navigationBarList = [
     route: '/products',
   },
   {
-    sidebarName: 'Customer',
+    sidebarName: 'Customers',
     sidebarIcon: <RiCustomerServiceFill className={sidebarIconStyle} />,
-    route: '/customer',
+    route: '/customers',
   },
   {
     sidebarName: 'Test Center',

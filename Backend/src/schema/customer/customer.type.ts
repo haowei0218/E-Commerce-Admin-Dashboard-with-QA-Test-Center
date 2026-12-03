@@ -37,14 +37,23 @@ export const FetchCustomersResponse = gql`
     }
 `
 
+export const dateRange = gql`
+    input dateRange {
+        from:String
+        to:String
+    }
+`
+
 export const FetchCustomersPayload = gql`
     input FetchCustomersPayload {
         status:String
         keyword:String
         page:Int
         pageSize:Int
+        dateRange:dateRange
     }
 `
+
 
 export const UpdateCustomerStatusPayload = gql`
     input UpdateCustomerStatusPayload{
@@ -60,4 +69,20 @@ export const UpdateCustomerStatusResponse = gql`
 
 `
 
-export const MergeCustomersTypeDefs = mergeTypeDefs([Customer, RegisterCustomerPayload, RegisterCustomerResponse, FetchCustomersResponse, FetchCustomersPayload, UpdateCustomerStatusResponse,UpdateCustomerStatusPayload])
+export const FetchCustomersStatisticsResponse = gql`
+    type FetchCustomersStatisticsResponse {
+        total_customers:Int
+        active_customers:Int
+        inactive_customers:Int
+        today_registered_customers:Int
+    }
+`
+
+export const FetchCustomerByIdResponse = gql`
+    type FetchCustomerByIdResponse {
+        result:Customer
+    }
+`
+
+
+export const MergeCustomersTypeDefs = mergeTypeDefs([Customer, RegisterCustomerPayload, RegisterCustomerResponse, FetchCustomersResponse, FetchCustomersPayload, UpdateCustomerStatusResponse, UpdateCustomerStatusPayload, FetchCustomersStatisticsResponse, dateRange, FetchCustomerByIdResponse])

@@ -228,3 +228,53 @@ export const productsTableHeaders = [
     style: 'w-30'
   }
 ]
+
+export const CustomersStatusList = [
+  {
+    value: 'Active',
+    optionName: 'Active'
+  },
+  {
+    value: 'Inactive',
+    optionName: 'Inactive'
+  },
+  {
+    value: 'All',
+    optionName: 'All'
+  },
+]
+
+export const customersTableHeaders = [
+  {
+    headerName: "id",
+    style: 'w-30'
+  },
+  {
+    headerName: "name",
+    style: 'w-50'
+  },
+  {
+    headerName: "email",
+    style: 'w-40'
+  },
+  {
+    headerName: "phone",
+    style: 'w-20'
+  },
+  {
+    headerName: "status",
+    style: 'w-20'
+  },
+  {
+    headerName: "CreatedAt",
+    style: 'w-40'
+  },
+  {
+    headerName: "UpdatedAt",
+    style: 'w-40'
+  },
+  {
+    headerName: "Action",
+    style: 'w-20'
+  }
+]

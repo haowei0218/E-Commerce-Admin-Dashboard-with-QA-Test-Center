@@ -167,3 +167,18 @@ export type GetOrdersStatisticsResponse = {
     }
 
 }
+
+export type GetOrderByCustomerIdResponse = {
+    getOrderByCustomerId: {
+        orders: order[]
+    }
+}
+
+export type GetOrdersStatisticsByCustomerId = {
+    getOrderStatisticsByCustomerId:{
+        total_orders:number
+        total_spent:number
+        avg_price:number
+        last_order_date:string
+    }
+}

@@ -35,6 +35,10 @@ export type APIPayload = {
   GetOrdersStatistics: {}
   GetProductsStatistics: {}
   GetCustomers: { input: fetchCustomerPayload }
+  GetCustomersStatistics: {}
+  GetCustomerById: { id: string }
+  GetOrdersByCustomerId: { id: string }
+  GetOrdersStatisticsByCustomerId: { id: string }
 
 
 }

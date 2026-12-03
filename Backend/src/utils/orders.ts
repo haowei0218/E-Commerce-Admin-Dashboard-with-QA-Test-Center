@@ -16,7 +16,7 @@ export async function fetchOrderStatus(orderId: string, context: ServerContext):
     return response.rows[0]
 }
 
-export async function  fetchOrderItems(orderId: string, context: ServerContext) {
+export async function fetchOrderItems(orderId: string, context: ServerContext) {
     const order_items_response = await context.db.query(
         `
     SELECT *
@@ -459,8 +459,38 @@ export async function fetchOrdersStatistics(context: ServerContext) {
     return {
         total_orders: result.rows[0].total_orders,
         pending_orders: result.rows[0].pending_orders,
-        processing_orders:result.rows[0].processing_orders,
+        processing_orders: result.rows[0].processing_orders,
         completed_orders: result.rows[0].completed_orders,
         cancelled_orders: result.rows[0].cancelled_orders
+    }
+}
+
+export async function fetchOrderByCustomerId(id: string, context: ServerContext) {
+    const result = await context.db.query(`SELECT * FROM orders where customer_Id=$1`, [id])
+    return {
+        orders: result.rows
+    }
+}
+
+
+export async function fetchOrdersStatisticsByCustomerId(id: string, context: ServerContext) {
+    const result = await context.db.query(`SELECT
+    COUNT(*) as total_orders,
+    SUM(total_amount) AS total_orders_amount,
+    MAX(created_at) AS last_order_at,
+    COALESCE(ROUND(AVG(total_amount)::numeric, 2), 0) AS avg_price
+FROM orders
+WHERE customer_id = $1`, [id])
+    const lastOrderDate = result.rows[0].last_order_at ?? "null"
+    const totalOrders = result.rows[0].total_orders
+    const avgPrice = result.rows[0].avg_price
+    const totalAmount = result.rows[0].total_orders_amount
+
+
+    return {
+        total_orders: totalOrders,
+        total_spent: totalAmount,
+        avg_price: avgPrice,
+        last_order_date: lastOrderDate
     }
 }

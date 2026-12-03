@@ -1,9 +1,9 @@
 import { UserLoginResponse, GetUsersResponse, AdminUserLogoutResponse, GetAdminUserByPropertiesResponse, CreateAdminUserResponse, GetAdminUserByIdResponse, UpdateMyProfileResponse, ChangePasswordResponse, SetAdminUserRoleResponse, SetAdminUserActiveResponse, SetAdminUserInactiveResponse, GetAdminUserTimeLineResponse, GetAdminUserStatisticsResponse } from './admin-users/adminUser.type'
 import { orderEventResponse, } from './order-event/base.type'
-import { getAllOrdersResponse, getOrdersResponse, getOrderByIdResponse, updateOrderStatusResponse, updatePaymentStatusResponse, updateShippingStatusResponse, updateOrderNoteResponse, GetOrdersStatisticsResponse } from './orders/base.type'
+import { getAllOrdersResponse, getOrdersResponse, getOrderByIdResponse, updateOrderStatusResponse, updatePaymentStatusResponse, updateShippingStatusResponse, updateOrderNoteResponse, GetOrdersStatisticsResponse, GetOrderByCustomerIdResponse, GetOrdersStatisticsByCustomerId } from './orders/base.type'
 import { productResponse, getProductsResponse, createImageUrlToken, updateProductDetailsResponse, getProductByIdResponse, updateProductStatusResponse, getProductsStatisticsResponse } from './products/products.base'
 import { activityLogResponse } from './acitve-log/activitylog.base'
-import { fetchCustomerPayload, fetchCustomersResponse } from './customers/basic.type'
+import { fetchCustomerPayload, fetchCustomersResponse, fetchCustomersStatisticsResponse, fetchCustomerByIdResponse } from './customers/basic.type'
 export type Response = {
   UserLogin: UserLoginResponse
   GetUsers: GetUsersResponse
@@ -34,8 +34,11 @@ export type Response = {
   GetAdminUserTimeLine: GetAdminUserTimeLineResponse
   GetAdminUserStatistics: GetAdminUserStatisticsResponse
   GetOrdersStatistics: GetOrdersStatisticsResponse
+  GetOrdersByCustomerId: GetOrderByCustomerIdResponse
   GetProductsStatistics: getProductsStatisticsResponse
   GetCustomers: fetchCustomersResponse
-
+  GetCustomersStatistics: fetchCustomersStatisticsResponse
+  GetCustomerById: fetchCustomerByIdResponse
+  GetOrdersStatisticsByCustomerId: GetOrdersStatisticsByCustomerId
 
 }

@@ -1,5 +1,5 @@
 import { z } from 'zod'
-export const customerStatus = z.enum(['Active', 'Inactive'])
+export const customerStatus = z.enum(['Active', 'Inactive', "All"])
 
 export const registerCustomerSchema = z.object({
     name: z.string(),
@@ -33,6 +33,10 @@ export type fetchCustomerPayload = {
     keyword: string
     page: number
     pageSize: number
+    dateRange?: {
+        from: string
+        to: string
+    }
 
 }
 

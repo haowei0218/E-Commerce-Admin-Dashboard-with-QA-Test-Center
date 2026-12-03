@@ -1,5 +1,7 @@
+import { DateRange } from 'react-day-picker'
 import { z } from 'zod'
 export const customerStatus = z.enum(['Active', 'Inactive'])
+export type CustomerStatus = z.infer<typeof customerStatus>
 
 export const registerCustomerSchema = z.object({
     name: z.string(),
@@ -29,11 +31,11 @@ export const updateCustomerStatusSchema = z.object({
 })
 
 export type fetchCustomerPayload = {
-    status: z.infer<typeof customerStatus>
+    status: CustomerStatus | "All"
     keyword: string
     page: number
     pageSize: number
-
+    dateRange?: DateRange | undefined
 }
 
 export type fetchCustomersResponse = {
@@ -49,9 +51,24 @@ export type customer = {
     password: string
     email: string
     phone: string
-    status: string
+    status: CustomerStatus
     created_at: string
     updated_at: string
+}
+
+export type fetchCustomersStatisticsResponse = {
+    getCustomersStatistics: {
+        total_customers: number,
+        active_customers: number,
+        inactive_customers: number
+        today_registered_customers: number
+    }
+}
+
+export type fetchCustomerByIdResponse = {
+    getCustomerById: {
+        result: customer
+    }
 }
 
 export type registerCustomerPayload = z.infer<typeof registerCustomerSchema>

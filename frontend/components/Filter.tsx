@@ -54,7 +54,7 @@ export function SearchBox({
 }) {
     return (
         <div className="grid gap-2">
-            <label className="w-20 font-semibold text-[16px] text-gray-500">
+            <label className="w-20 font-bold text-[16px] text-black">
                 Search
             </label>
             <div className='flex w-full'>
