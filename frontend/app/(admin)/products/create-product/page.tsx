@@ -121,7 +121,7 @@ export default function CreateProduct() {
     };
 
     return (
-        <div className="bg-gray-50 h-full p-5 overflow-auto">
+        <div className="bg-gray-100 h-full p-5 overflow-y-auto">
             <div className="flex justify-between items-center h-20">
                 <div className="grid gap-2">
                     <h1 className="text-2xl font-bold ">Create Product</h1>

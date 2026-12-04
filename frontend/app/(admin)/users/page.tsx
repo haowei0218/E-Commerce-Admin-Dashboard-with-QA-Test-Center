@@ -22,12 +22,12 @@ import { GrUserManager } from "react-icons/gr";
 import { StatisticsCard } from '@/components/StatisticsCard'
 import Pagination from '@/components/Pagination'
 import { Loading } from './components/user-table-loading'
-
+import { PAGE_SIZE } from '@/components/Pagination'
 
 
 export default function Users() {
   const [page, setPage] = useState<number>(1)
-  const PAGE_SIZE = 6
+
 
   const [role, setRole] = useState<string>('All')
   const [userStatus, setUserStatus] = useState<string>('All')
@@ -121,10 +121,12 @@ export default function Users() {
 
   const adminUsers = adminUsersQuery.data?.GetAdminUserByProperties.getUsers ?? []
   const totalCount = adminUsersQuery.data?.GetAdminUserByProperties.totalCount ?? 0
-  const totalPage = Math.ceil(totalCount / PAGE_SIZE)
+  const totalPage = Math.ceil((totalCount / PAGE_SIZE))
+  const prevPageNumber = page * PAGE_SIZE - (PAGE_SIZE - 1) <= 0 ? 0 : page * PAGE_SIZE - (PAGE_SIZE - 1)
+  const nextPageNumber = page * PAGE_SIZE > totalCount ? totalCount : page * PAGE_SIZE
 
   return (
-    <div className='bg-gray-50 p-5 '>
+    <div className='bg-gray-100 p-5 h-full overflow-y-auto'>
       <div className='m-auto py-5'>
         <PageTitle
           children={
@@ -168,7 +170,7 @@ export default function Users() {
 
         <div className='flex justify-between items-center w-full mt-5'>
           <p className='text-lg text-gray-500 font-bold'>
-            Showing {page * PAGE_SIZE - 5}-{page * PAGE_SIZE > totalCount ? totalCount : page * PAGE_SIZE} of {totalCount} Result
+            Showing {prevPageNumber} - {nextPageNumber} of {totalCount} Result
           </p>
           <Pagination setPageFn={setPage} PAGE={page} totalPage={totalPage} />
         </div>

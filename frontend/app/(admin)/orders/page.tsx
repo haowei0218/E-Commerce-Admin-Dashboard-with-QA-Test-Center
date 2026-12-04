@@ -27,6 +27,7 @@ import { GiCancel } from "react-icons/gi";
 import { StatisticsCard } from "@/components/StatisticsCard"
 import { FcProcess } from "react-icons/fc";
 import { Loading } from "./components/order-table-loading"
+import { PAGE_SIZE } from "@/components/Pagination"
 export default function Orders() {
 
   const [keywords, setKeywords] = useState<string>('')
@@ -46,7 +47,6 @@ export default function Orders() {
     shipping_status: 'all'
   })
   const [page, setPage] = useState<number>(1)
-  const PAGE_SIZE = 6
   const router = useRouter()
 
   function handleSearch() {
@@ -97,10 +97,10 @@ export default function Orders() {
 
   const ordersResponse = ordersQuery.data?.getOrders
   const orders = ordersResponse?.result ?? []
-  const totalPage = Math.ceil(
-    (ordersResponse?.total_count ?? 0) / 6
-  )
   const totalCount = ordersResponse?.total_count ?? 0
+  const totalPage = Math.ceil((totalCount / PAGE_SIZE))
+  const prevPageNumber = page * PAGE_SIZE - (PAGE_SIZE - 1) <= 0 ? 0 : page * PAGE_SIZE - (PAGE_SIZE - 1)
+  const nextPageNumber = page * PAGE_SIZE > totalCount ? totalCount : page * PAGE_SIZE
 
   const cardList = [
     {
@@ -148,7 +148,7 @@ export default function Orders() {
 
   return (
     <>
-      <div className='bg-gray-50 p-5'>
+      <div className='bg-gray-100 p-5 h-full overflow-y-auto'>
 
         {/* page title */}
         <div className='m-auto py-5'>
@@ -196,7 +196,7 @@ export default function Orders() {
           }
           <div className='flex justify-between items-center w-full mt-5'>
             <p className='text-lg text-gray-500 font-bold'>
-              Showing {page * PAGE_SIZE - 5}-{page * PAGE_SIZE > totalCount ? totalCount : page * PAGE_SIZE} of {totalCount} Result
+              Showing {prevPageNumber} - {nextPageNumber} of {totalCount} Result
             </p>
             <Pagination totalPage={totalPage} PAGE={page} setPageFn={setPage} />
           </div>

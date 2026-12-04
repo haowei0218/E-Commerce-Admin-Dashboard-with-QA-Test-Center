@@ -199,7 +199,7 @@ export default function editUser() {
 
 
     return (
-        <div className='bg-gray-50 w-full h-full p-5 overflow-y-auto'>
+        <div className='bg-gray-100 w-full h-full p-5 overflow-y-auto'>
             <div className="flex justify-between items-center">
                 <div className="flex flex-col justify-center items-start gap-2">
                     <h1 className='text-xl font-bold'>

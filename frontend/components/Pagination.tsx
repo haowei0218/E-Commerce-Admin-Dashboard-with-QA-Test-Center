@@ -9,6 +9,15 @@ import {
     PaginationNext,
     PaginationEllipsis,
 } from "@/components/ui/pagination"
+
+export const PaginationSetting = {
+    PAGE_SIZE: 10,
+    START: 10 - 9,
+}
+
+export const PAGE_SIZE = 10
+export const DIFF = 9
+
 export default function UsePagination(
     { setPageFn, PAGE, totalPage }: { setPageFn: Dispatch<SetStateAction<number>>, PAGE: number, totalPage: number }
 ) {

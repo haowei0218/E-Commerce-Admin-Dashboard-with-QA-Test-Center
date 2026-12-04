@@ -15,7 +15,7 @@ import { productsTableHeaders } from '@/lib/data'
 import { useRouter } from 'next/navigation'
 import Ring from '@/components/ring'
 import { Plus } from 'lucide-react'
-import Pagination from '@/components/Pagination'
+import UsePagination from '@/components/Pagination'
 import { exportCSV } from '@/lib/utils'
 import { FiBox } from 'react-icons/fi'
 import { MdOutlineShoppingCart } from 'react-icons/md'
@@ -25,6 +25,7 @@ import { Input } from '@base-ui/react'
 import { StatisticsCard } from '@/components/StatisticsCard'
 import { MdUnpublished } from "react-icons/md";
 import { Loading } from './components/products-table-loading'
+import { PAGE_SIZE, DIFF } from '@/components/Pagination'
 
 export default function Products() {
   const [keywords, setKeywords] = useState<string>('')
@@ -45,7 +46,6 @@ export default function Products() {
   })
   const [page, setPage] = useState<number>(1)
   const router = useRouter()
-  const PAGE_SIZE = 6
 
   const handleSerachParams = () => {
     setFilter({
@@ -105,8 +105,12 @@ export default function Products() {
   })
 
   const products = productsQuery.data?.products ?? []
-  const totalPage = productsQuery.data?.totalPage ?? 1
   const totalCount = productsQuery.data?.totalCount ?? 0
+  const totalPage = Math.ceil((totalCount / PAGE_SIZE))
+  const prevPageNumber = page * PAGE_SIZE - (PAGE_SIZE - 1) <= 0 ? 0 : page * PAGE_SIZE - (PAGE_SIZE - 1)
+  const nextPageNumber = page * PAGE_SIZE > totalCount ? totalCount : page * PAGE_SIZE
+
+
   const calculatePercentage = (count: number, total: number) => {
     if (total === 0) return 0
 
@@ -164,7 +168,7 @@ export default function Products() {
   ]
 
   return (
-    <div className='bg-gray-100 p-5 '>
+    <div className='bg-gray-100 p-5 h-full overflow-y-auto'>
       {/* page title */}
       <div className='m-auto py-5'>
         <PageTitle
@@ -268,9 +272,9 @@ export default function Products() {
 
         <div className='flex justify-between items-center w-full mt-5'>
           <p className='text-lg text-gray-500 font-bold'>
-            Showing {page * PAGE_SIZE - 5}-{page * PAGE_SIZE > totalCount ? totalCount : page * PAGE_SIZE} of {totalCount} Result
+            Showing {prevPageNumber} - {nextPageNumber} of {totalCount} Result
           </p>
-          <Pagination setPageFn={setPage} PAGE={page} totalPage={totalPage} />
+          <UsePagination setPageFn={setPage} PAGE={page} totalPage={totalPage} />
         </div>
       </div>
     </div>

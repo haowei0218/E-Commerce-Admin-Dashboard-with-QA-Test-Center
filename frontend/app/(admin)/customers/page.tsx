@@ -26,9 +26,8 @@ import { DatePickerWithRange } from "./components/DatePicker"
 import React from "react"
 import { DateRange } from "react-day-picker"
 import { addDays } from "date-fns"
-
+import { PAGE_SIZE } from "@/components/Pagination"
 export default function Customers() {
-    const PAGE_SIZE = 6
     const [keywords, setKeywords] = useState<string>("")
     const [customersStatus, setCustomersStatus] = useState<CustomerStatus | "All">('All')
     const [page, setPage] = useState<number>(1)
@@ -91,8 +90,9 @@ export default function Customers() {
     const customers = customersQuery.data?.getCustomers.data ?? []
     const totalCount = customersQuery.data?.getCustomers.totalCount ?? 0
     const totalPage = Math.ceil((totalCount / PAGE_SIZE))
+    const prevPageNumber = page * PAGE_SIZE - (PAGE_SIZE - 1) <= 0 ? 0 : page * PAGE_SIZE - (PAGE_SIZE - 1)
+    const nextPageNumber = page * PAGE_SIZE > totalCount ? totalCount : page * PAGE_SIZE
 
-    console.log('total page : ', totalPage)
 
 
     const statistics = customersStatisticsQuery.data?.getCustomersStatistics
@@ -134,7 +134,7 @@ export default function Customers() {
 
 
     return (
-        <div className='bg-gray-50 p-5 h-full'>
+        <div className='bg-gray-100 p-5 h-full overflow-y-auto'>
             {/* page title */}
             <div className='m-auto py-5'>
                 <PageTitle
@@ -171,7 +171,7 @@ export default function Customers() {
                 }
                 <div className='flex justify-between items-center w-full mt-5'>
                     <p className='text-lg text-gray-500 font-bold'>
-                        Showing {page * PAGE_SIZE - 5}-{page * PAGE_SIZE > totalCount ? totalCount : page * PAGE_SIZE} of {totalCount} Result
+                        Showing {prevPageNumber} - {nextPageNumber} of {totalCount} Result
                     </p>
                     <UsePagination totalPage={totalPage} PAGE={page} setPageFn={setPage} />
                 </div>
