@@ -6,7 +6,6 @@ export const CustomerMutationResolvers = {
     Mutation: {
         registerCustomer: async (_parent: unknown, { input }: { input: registerCustomerPayload }, context: ServerContext) => {
             const result = await registerCustomer(input, context)
-            console.log('result', result)
             return result
         },
         updateCustomerStatus: async (_parent: unknown, { input }: { input: updateCustomerStatusPayload }, context: ServerContext) => {

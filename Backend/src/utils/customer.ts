@@ -100,11 +100,11 @@ export async function fetchCustomersStatistics(context: ServerContext) {
             COUNT(*) AS total_customers,
 
             COUNT(*) FILTER (
-                WHERE status = 'active'
+                WHERE status = 'Active'
             ) AS active_customers,
 
             COUNT(*) FILTER (
-                WHERE status = 'inactive'
+                WHERE status = 'Inactive'
             ) AS inactive_customers,
 
             COUNT(*) FILTER (

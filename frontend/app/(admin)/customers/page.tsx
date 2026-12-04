@@ -90,7 +90,9 @@ export default function Customers() {
 
     const customers = customersQuery.data?.getCustomers.data ?? []
     const totalCount = customersQuery.data?.getCustomers.totalCount ?? 0
-    const totalPage = Math.ceil((totalCount ?? 0 / PAGE_SIZE))
+    const totalPage = Math.ceil((totalCount / PAGE_SIZE))
+
+    console.log('total page : ', totalPage)
 
 
     const statistics = customersStatisticsQuery.data?.getCustomersStatistics
