@@ -27,6 +27,7 @@ import React from "react"
 import { DateRange } from "react-day-picker"
 import { addDays } from "date-fns"
 import { PAGE_SIZE } from "@/components/Pagination"
+import { Loading } from "./components/CustomersTable-loading"
 export default function Customers() {
     const [keywords, setKeywords] = useState<string>("")
     const [customersStatus, setCustomersStatus] = useState<CustomerStatus | "All">('All')
@@ -140,7 +141,7 @@ export default function Customers() {
                 <PageTitle
                     children={
                         <div className='flex gap-2'>
-                            <ExportButton exportFn={() => console.log('export function ')} />
+                            <ExportButton exportFn={() => exportCSV(customers, ['id', 'name', 'email', 'phone', 'status', 'created_at', 'updated_at'], 'customers')} />
                         </div>
                     }
                     mainTitle='Customers'
@@ -159,10 +160,10 @@ export default function Customers() {
                 </div>
 
                 {/* table*/}
-                {/* {customersQuery.isLoading &&
+                {customersQuery.isLoading &&
                     <div className='rounded-t-2xl border-t border-l border-r m-auto border-gray-200 overflow-y-auto'>
                         <Loading headerList={customersTableHeaders} parameterNumber={customersTableHeaders.length} />
-                    </div>} */}
+                    </div>}
 
                 {!customersQuery.isLoading &&
                     <div className='rounded-t-2xl border-t border-l border-r m-auto border-gray-200 overflow-y-auto'>
@@ -175,10 +176,7 @@ export default function Customers() {
                     </p>
                     <UsePagination totalPage={totalPage} PAGE={page} setPageFn={setPage} />
                 </div>
-
             </div>
-
-
         </div>
     )
 }

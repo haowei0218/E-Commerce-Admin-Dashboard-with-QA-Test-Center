@@ -278,3 +278,29 @@ export const customersTableHeaders = [
     style: 'w-20'
   }
 ]
+
+
+export const dashboardRecentOrderList = [
+  {
+    headerName: 'Order ID',
+    style: 'w-10'
+  },
+  {
+    headerName: 'Customer name',
+    style: 'w-15'
+  },
+  {
+    headerName: 'Amount',
+    style: 'w-20'
+  },
+  {
+    headerName: 'Status',
+    style: 'w-20'
+  },
+
+  {
+    headerName: "CreatedAt",
+    style: 'w-15'
+  },
+
+]

@@ -1,11 +1,25 @@
-
+'use client'
 import { TbReportAnalytics } from 'react-icons/tb'
 import { FiUsers } from 'react-icons/fi'
 import { BsBox } from 'react-icons/bs'
 import { RiTodoLine } from 'react-icons/ri'
 import { IoIosMenu } from 'react-icons/io'
 import DashboardCards from '@/components/DashboardCards'
+import { useQuery } from '@tanstack/react-query'
+import { getDashboardAttention, getDashboardStatistics, getOrderWithDashboard } from '@/lib/dashboard.api'
+import { FaTag } from "react-icons/fa6";
+import { FaUsers } from "react-icons/fa";
+import { FaWallet } from "react-icons/fa6";
+import { FaListAlt } from "react-icons/fa";
+import { StatisticsCard } from '@/components/StatisticsCard'
+import { RecentOrderTable } from './components/Recent-order-table'
+import { dashboardRecentOrderList } from '@/lib/data'
+import Link from 'next/link'
+import { FaShippingFast } from "react-icons/fa";
+import { RiBox3Fill } from "react-icons/ri";
+import { getOrdersStatistics } from '@/lib/orders.api'
 
+import { IoIosReturnLeft } from "react-icons/io";
 const dashboardCards = [
   {
     title: 'Total Orders',
@@ -40,6 +54,73 @@ const dashboardCards = [
 ]
 
 export default function Dashboard() {
+
+  const dashboardStatisticsQuery = useQuery({
+    queryKey: ['dashboard-statistics'],
+    queryFn: () => getDashboardStatistics()
+  })
+
+  const statistics = dashboardStatisticsQuery.data?.InitDashboardStatistics
+
+  const dashboardAttentionQuery = useQuery({
+    queryKey: ['dashboard-Attention'],
+    queryFn: () => getDashboardAttention()
+  })
+
+  const attention = dashboardAttentionQuery.data?.InitNeedAttentionList
+
+  const dashboardOrderQuery = useQuery({
+    queryKey: ['dashboard-orders'],
+    queryFn: () => getOrderWithDashboard()
+  })
+
+  const dashboardOrder = dashboardOrderQuery.data?.InitOrder.list.slice(0, 8) ?? []
+
+
+  const ordersStatisticsQuery = useQuery({
+    queryKey: ['orders-statistics'],
+    queryFn: () => getOrdersStatistics()
+  })
+
+  const order_statistics = ordersStatisticsQuery.data?.getOrdersStatistics
+
+  const cardList = [
+    {
+      icon: <FaWallet />,
+      title: 'Total Amount',
+      data: statistics?.total_orders_amount ?? 0,
+      percent: 100,
+      subtitle: 'all products',
+      backgroundColor: 'bg-blue-100 text-blue-600',
+    },
+    {
+      icon: <FaListAlt />,
+      title: 'Total Orders',
+      data: statistics?.total_orders ?? 0,
+      percent: 100,
+      subtitle: 'Products in preparation',
+      backgroundColor: 'bg-gray-100 text-gray-500',
+    },
+    {
+      icon: <FaUsers />,
+      title: 'New registered customers',
+      data: statistics?.new_register_customer ?? 0,
+      percent: 100,
+      subtitle: 'Available for purchase',
+      backgroundColor: 'bg-green-100 text-green-500',
+    },
+    {
+      icon: <FaTag />,
+      title: 'Average order value',
+      data: statistics?.average_orders_value ?? 0,
+      percent: 100,
+      subtitle: 'Out-of-stock or sold-out products',
+      backgroundColor: 'bg-orange-100 text-orange-500',
+    }
+  ]
+
+
+
   return (
     <div className='bg-gray-50 w-full h-full p-5'>
       <div className='flex flex-col gap-2'>
@@ -51,8 +132,98 @@ export default function Dashboard() {
           today.
         </span>
 
-        <div className='w-full h-32 flex gap-4 justify-between items-center'>
-          <DashboardCards cards={dashboardCards} />
+        <StatisticsCard cardList={cardList} />
+
+
+        <div className='flex mt-5 gap-6'>
+
+          <div className='p-4 bg-white border border-gray-300 rounded-lg'>
+            <div className='flex items-center justify-between w-full mb-5'>
+              <div className='grid gap-2'>
+                <span className='font-bold text-black text-lg'>Recent Order</span>
+                <span className='font-bold text-gray-500 text-sm'>Latest orders in the selected period</span>
+              </div>
+
+              <Link href={'/orders'} className="p-2 text-blue-600 border-gray-200 border rounded-lg font-normal text-sm  hover:bg-blue-600 hover:text-white">View all orders</Link>
+            </div>
+            <RecentOrderTable orders={dashboardOrder} headers={dashboardRecentOrderList} />
+          </div>
+
+
+
+
+
+          <div className='grid w-full gap-4'>
+            <div className='p-4 bg-white border border-gray-300 rounded-lg w-full'>
+              <div className='grid gap-2 '>
+                <span className='font-bold text-black text-lg'>Need Attention</span>
+                <span className='font-bold text-gray-500 text-sm'>Current store tasks across all date</span>
+              </div>
+
+              <div className='flex items-center w-full justify-between border border-gray-200 rounded-lg p-4 mt-5 hover:bg-gray-100'  >
+
+                <div className='flex items-center gap-4'>
+                  <div className='p-2 bg-blue-300 rounded-lg text-blue-500'>
+                    <FaShippingFast />
+                  </div>
+
+                  <div className='grid gap-2'>
+                    <span className='font-bold text-black text-sm'>Order to ship</span>
+                  </div>
+                </div>
+
+
+
+                <div className='w-8 h-8 py-1 text-center bg-gray-300 rounded-lg text-gray-500'>
+                  {attention?.shipping_orders}
+                </div>
+              </div>
+
+              <div className='flex items-center w-full justify-between border border-gray-200 rounded-lg p-4 mt-5 hover:bg-gray-100'  >
+
+                <div className='flex items-center gap-4'>
+                  <div className='p-2 bg-orange-300 rounded-lg text-orange-500'>
+                    <RiBox3Fill />
+                  </div>
+
+                  <div className='grid gap-2'>
+                    <span className='font-bold text-black text-sm'>Low Stock Products</span>
+                  </div>
+                </div>
+
+
+
+                <div className='w-8 h-8 py-1 text-center bg-gray-300 rounded-lg text-gray-500'>
+                  {attention?.low_stock_products}
+                </div>
+              </div>
+              <div className='flex items-center w-full justify-between border border-gray-200 rounded-lg p-4 mt-5 hover:bg-gray-100'  >
+
+                <div className='flex items-center gap-4'>
+                  <div className='p-2 bg-red-300 rounded-lg text-red-500'>
+                    <IoIosReturnLeft />
+                  </div>
+
+                  <div className='grid gap-2'>
+                    <span className='font-bold text-black text-sm'>Refunded Request</span>
+                  </div>
+                </div>
+
+                <div className='w-8 h-8 py-1 text-center bg-gray-300 rounded-lg text-gray-500'>
+                  {attention?.refunded_request}
+                </div>
+              </div>
+            </div>
+
+            <div className='p-4 bg-white border border-gray-300 rounded-lg w-full' >
+              <div className='grid gap-2 '>
+                <span className='font-bold text-black text-lg'>Order Status</span>
+                <span className='font-bold text-gray-500 text-sm'>Order placed selected in the period</span>
+              </div>
+            </div>
+          </div>
+
+
         </div>
       </div>
     </div>

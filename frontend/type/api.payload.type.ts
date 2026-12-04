@@ -39,6 +39,9 @@ export type APIPayload = {
   GetCustomerById: { id: string }
   GetOrdersByCustomerId: { id: string }
   GetOrdersStatisticsByCustomerId: { id: string }
+  GetDaahboardStatistics: {}
+  GetDashboardNeedAttention:{}
+  GetOrderWithDashboard:{}
 
 
 }

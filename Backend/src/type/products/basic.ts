@@ -1,4 +1,4 @@
-export type productStatus = 'draft' | 'published' | 'unpublished' | 'archived'
+export type productStatus = 'draft' | 'published' | 'unpublished' | 'archived' 
 export type product = {
     id: string
     product_name: string
