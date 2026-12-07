@@ -36,4 +36,10 @@ export const InitNeedAttentionResult = gql`
   }
 `
 
-export const MergeDashboardTypeDefs = mergeTypeDefs([InitNeedAttentionResult, InitDashboardResponse, InitOrders, fetchOrderDetailsResponse])
+export const InitDashboardStatisticsPayload = gql`
+  input InitDashboardStatisticsPayload {
+    dateType:String
+  }
+`
+
+export const MergeDashboardTypeDefs = mergeTypeDefs([InitNeedAttentionResult, InitDashboardResponse, InitOrders, fetchOrderDetailsResponse, InitDashboardStatisticsPayload])

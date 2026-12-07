@@ -1,14 +1,15 @@
 import { gql } from 'graphql-tag'
-import { InitDashboardResponse, InitOrders, InitNeedAttentionResult ,fetchOrderDetailsResponse} from './dashboard.type.js'
+import { InitDashboardResponse, InitOrders, InitNeedAttentionResult, fetchOrderDetailsResponse, InitDashboardStatisticsPayload } from './dashboard.type.js'
 
 export const MergeDashboardQuery = gql`
   ${InitDashboardResponse}
   ${InitOrders}
   ${InitNeedAttentionResult}
   ${fetchOrderDetailsResponse}
+  ${InitDashboardStatisticsPayload}
   type Query {
-    InitDashboardStatistics: InitDashboardResponse!
-    InitOrder:fetchOrderDetailsResponse
-    InitNeedAttentionList:InitNeedAttentionResult
+    InitDashboardStatistics(input:InitDashboardStatisticsPayload): InitDashboardResponse!
+    InitOrder(input:InitDashboardStatisticsPayload):fetchOrderDetailsResponse
+    InitNeedAttentionList(input:InitDashboardStatisticsPayload):InitNeedAttentionResult
   }
 `

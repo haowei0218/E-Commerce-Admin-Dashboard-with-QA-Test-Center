@@ -23,6 +23,10 @@ export type orderWithDashboard = {
     customer: string
 }
 
+export type DashboardStatisticsPayload = {
+    dateType: 'today' | 'last_week' | 'this_month',
+}
+
 export type fetchOrderWithDashboardResponse = {
     InitOrder: {
         list: orderWithDashboard[]

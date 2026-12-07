@@ -18,8 +18,15 @@ import Link from 'next/link'
 import { FaShippingFast } from "react-icons/fa";
 import { RiBox3Fill } from "react-icons/ri";
 import { getOrdersStatistics } from '@/lib/orders.api'
+import { FaCircle } from "react-icons/fa6";
 
 import { IoIosReturnLeft } from "react-icons/io";
+import StatusCardList from './components/StatusCardList'
+import { useState } from 'react'
+import { Calendar } from '@/components/ui/calendar'
+import { format } from 'date-fns'
+import { DatePicker } from './components/DatePicker'
+
 const dashboardCards = [
   {
     title: 'Total Orders',
@@ -54,31 +61,36 @@ const dashboardCards = [
 ]
 
 export default function Dashboard() {
+  const [dateType, setDateType] = useState<'today' | 'last_week' | 'this_month'>('today')
+
+  function handleStatisticsParams(type: typeof dateType) {
+    setDateType(type)
+  }
 
   const dashboardStatisticsQuery = useQuery({
-    queryKey: ['dashboard-statistics'],
-    queryFn: () => getDashboardStatistics()
+    queryKey: ['dashboard-statistics', dateType],
+    queryFn: () => getDashboardStatistics({ dateType: dateType })
   })
 
   const statistics = dashboardStatisticsQuery.data?.InitDashboardStatistics
 
   const dashboardAttentionQuery = useQuery({
-    queryKey: ['dashboard-Attention'],
-    queryFn: () => getDashboardAttention()
+    queryKey: ['dashboard-Attention',dateType],
+    queryFn: () => getDashboardAttention({ dateType: dateType })
   })
 
   const attention = dashboardAttentionQuery.data?.InitNeedAttentionList
 
   const dashboardOrderQuery = useQuery({
-    queryKey: ['dashboard-orders'],
-    queryFn: () => getOrderWithDashboard()
+    queryKey: ['dashboard-orders',dateType],
+    queryFn: () => getOrderWithDashboard({ dateType: dateType })
   })
 
   const dashboardOrder = dashboardOrderQuery.data?.InitOrder.list.slice(0, 8) ?? []
 
 
   const ordersStatisticsQuery = useQuery({
-    queryKey: ['orders-statistics'],
+    queryKey: ['orders-statistics',dateType],
     queryFn: () => getOrdersStatistics()
   })
 
@@ -119,18 +131,54 @@ export default function Dashboard() {
     }
   ]
 
+  const statisticsList = [
+    {
+      title: "Completed",
+      style: "text-green-500 text-xs",
+      value: order_statistics?.completed_orders ?? 0
+    },
+
+    {
+      title: "Processing",
+      style: "text-blue-500 text-xs",
+      value: order_statistics?.processing_orders ?? 0
+    },
+    {
+      title: "Pending",
+      style: "text-yellow-500 text-xs",
+      value: order_statistics?.pending_orders ?? 0
+    },
+    {
+      title: "Cancelled",
+      style: "text-gray-500 text-xs",
+      value: order_statistics?.cancelled_orders ?? 0
+    }
+  ]
+
 
 
   return (
     <div className='bg-gray-50 w-full h-full p-5'>
       <div className='flex flex-col gap-2'>
-        <h1 className='text-2xl'>
-          <strong>Dashboard </strong>
-        </h1>
-        <span className='text-gray-400 text-sm font-bold'>
-          Welcome back , Admin! Here's what's happening with your system
-          today.
-        </span>
+        <div className='flex items-center justify-between w-full'>
+          <div>
+            <h1 className='text-2xl'>
+              <strong>Dashboard </strong>
+            </h1>
+            <span className='text-gray-400 text-sm font-bold'>
+              Welcome back , Admin! Here's what's happening with your system
+              today.
+            </span>
+          </div>
+          <div className='flex gap-2 items-center '>
+            <button className='p-2 border-2 border-blue-500 text-blue-500 rounded-xl font-bold hover:bg-blue-500 hover:text-white' onClick={() => handleStatisticsParams('today')}>Today</button>
+            <button className='p-2 border-2 border-blue-500 text-blue-500 rounded-xl font-bold hover:bg-blue-500 hover:text-white' onClick={() => handleStatisticsParams('last_week')}>Last week</button>
+            <button className='p-2 border-2 border-blue-500 text-blue-500 rounded-xl font-bold hover:bg-blue-500 hover:text-white' onClick={() => handleStatisticsParams('this_month')}>This month</button>
+          </div>
+
+
+        </div>
+
 
         <StatisticsCard cardList={cardList} />
 
@@ -163,27 +211,22 @@ export default function Dashboard() {
               <div className='flex items-center w-full justify-between border border-gray-200 rounded-lg p-4 mt-5 hover:bg-gray-100'  >
 
                 <div className='flex items-center gap-4'>
-                  <div className='p-2 bg-blue-300 rounded-lg text-blue-500'>
-                    <FaShippingFast />
+                  <div className='p-2 bg-blue-100 rounded-lg text-blue-500'>
+                    <FaShippingFast className='text-2xl' />
                   </div>
-
                   <div className='grid gap-2'>
                     <span className='font-bold text-black text-sm'>Order to ship</span>
                   </div>
                 </div>
-
-
-
                 <div className='w-8 h-8 py-1 text-center bg-gray-300 rounded-lg text-gray-500'>
                   {attention?.shipping_orders}
                 </div>
               </div>
-
               <div className='flex items-center w-full justify-between border border-gray-200 rounded-lg p-4 mt-5 hover:bg-gray-100'  >
 
                 <div className='flex items-center gap-4'>
-                  <div className='p-2 bg-orange-300 rounded-lg text-orange-500'>
-                    <RiBox3Fill />
+                  <div className='p-2 bg-orange-100 rounded-md text-orange-500'>
+                    <RiBox3Fill className='text-2xl' />
                   </div>
 
                   <div className='grid gap-2'>
@@ -200,8 +243,8 @@ export default function Dashboard() {
               <div className='flex items-center w-full justify-between border border-gray-200 rounded-lg p-4 mt-5 hover:bg-gray-100'  >
 
                 <div className='flex items-center gap-4'>
-                  <div className='p-2 bg-red-300 rounded-lg text-red-500'>
-                    <IoIosReturnLeft />
+                  <div className='p-2 bg-red-100 rounded-lg text-red-500'>
+                    <IoIosReturnLeft className='text-2xl' />
                   </div>
 
                   <div className='grid gap-2'>
@@ -216,9 +259,13 @@ export default function Dashboard() {
             </div>
 
             <div className='p-4 bg-white border border-gray-300 rounded-lg w-full' >
-              <div className='grid gap-2 '>
+              <div className='grid gap-1'>
                 <span className='font-bold text-black text-lg'>Order Status</span>
                 <span className='font-bold text-gray-500 text-sm'>Order placed selected in the period</span>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4 mt-2">
+                <StatusCardList statusCardList={statisticsList} />
               </div>
             </div>
           </div>

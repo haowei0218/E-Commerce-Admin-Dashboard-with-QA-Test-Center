@@ -1,5 +1,6 @@
 import { adminUserProfile, CreateAdminUserPayload, GetAdminUserByPropertiesPayload, UserLoginPayload } from './admin-users/adminUser.type'
 import { fetchCustomerPayload } from './customers/basic.type'
+import { DashboardStatisticsPayload } from './dashboard/basic'
 import { orderFilterPayload, updateOrderNotePayload, updateOrderStatusPayload, updatePaymentStatusPayload, updateShippingStatusPayload } from './orders/base.type'
 import { filterProductPayload, productPayload, updateProductDetailsPayload, updateProductStatusPayload } from './products/products.base'
 
@@ -39,9 +40,9 @@ export type APIPayload = {
   GetCustomerById: { id: string }
   GetOrdersByCustomerId: { id: string }
   GetOrdersStatisticsByCustomerId: { id: string }
-  GetDaahboardStatistics: {}
-  GetDashboardNeedAttention:{}
-  GetOrderWithDashboard:{}
+  GetDaahboardStatistics: { input: DashboardStatisticsPayload }
+  GetDashboardNeedAttention: { input: DashboardStatisticsPayload }
+  GetOrderWithDashboard:{ input: DashboardStatisticsPayload }
 
 
 }

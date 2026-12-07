@@ -1,4 +1,4 @@
-import { activelogsPayload } from "../../type/active-log/activitylog.base.js";
+import { activelogsPayload } from "../../type/active-log/basic.js";
 import { ServerContext } from "../../type/admin-users/basic.js";
 import { getActivityLogs } from "../../utils/activity-log.js";
 

@@ -1,4 +1,4 @@
-import { ActivityEvent, ActivityLogs } from "../type/active-log/activitylog.base.js";
+import { ActivityEvent, ActivityLogs } from "../type/active-log/basic.js";
 import { ServerContext } from "../type/admin-users/basic.js";
 import { throwGraphqlError } from "./error.js";
 
