@@ -21,6 +21,7 @@ import { refresh } from "next/cache";
 import { CiUser } from "react-icons/ci";
 import { AiFillSafetyCertificate } from "react-icons/ai";
 import { IoLockClosedOutline, IoReturnDownBack } from "react-icons/io5";
+import { exportButtonHover } from "@/app/style";
 
 export default function CreateAdminUserDialog() {
     const [confirmPassword, setConfirmPassword] = useState<string>('')
@@ -79,7 +80,7 @@ export default function CreateAdminUserDialog() {
                 render={
                     <button
                         type="button"
-                        className="flex justify-center items-center w-45 h-12  rounded-lg font-normal text-lg  gap-3 bg-blue-600 text-white  hover:bg-blue-700 hover:cursor-pointer"
+                        className={`flex justify-center items-center py-2 px-4 h-10  rounded-lg font-normal text-lg  gap-3 border border-blue-500 bg-white text-blue-500 ${exportButtonHover}`}
                     />
                 }
             >

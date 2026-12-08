@@ -38,14 +38,9 @@ export const navigationBarList = [
     route: '/customers',
   },
   {
-    sidebarName: 'Test Center',
-    sidebarIcon: <TfiLayoutMediaCenterAlt className={sidebarIconStyle} />,
-    route: '/test-center',
-  },
-  {
     sidebarName: 'Report',
     sidebarIcon: <HiDocumentReport className={sidebarIconStyle} />,
-    route: '/report',
+    route: '/reports',
   },
   {
     sidebarName: 'Roles & Permissions',
@@ -65,17 +60,27 @@ export const navigationBarList = [
 ]
 
 export default function DashboardLayout({
-    children,
+  children,
 }: Readonly<{
-    children: React.ReactNode
+  children: React.ReactNode
 }>) {
-    return (
-        <div className="flex h-dvh">
-            <NavigationBar navigationList={navigationBarList} />
-            <div className="main w-full flex flex-col h-full overflow-x-auto">
-                <Header />
-                {children}
-            </div>
+  return (
+    <div className="flex h-dvh overflow-hidden">
+
+      <NavigationBar navigationList={navigationBarList} />
+
+      <div className="main flex-1 flex flex-col min-w-0 min-h-0">
+
+        <div className="shrink-0">
+          <Header />
         </div>
-    )
+
+        <main className="flex-1 min-h-0 ">
+          {children}
+        </main>
+
+      </div>
+
+    </div>
+  )
 }

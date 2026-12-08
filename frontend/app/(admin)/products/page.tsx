@@ -25,7 +25,8 @@ import { Input } from '@base-ui/react'
 import { StatisticsCard } from '@/components/StatisticsCard'
 import { MdUnpublished } from "react-icons/md";
 import { Loading } from './components/products-table-loading'
-import { PAGE_SIZE, DIFF } from '@/components/Pagination'
+import { PAGE_SIZE } from '@/components/Pagination'
+import { PageBaiscStyle } from '@/app/style'
 
 export default function Products() {
   const [keywords, setKeywords] = useState<string>('')
@@ -168,7 +169,7 @@ export default function Products() {
   ]
 
   return (
-    <div className='bg-gray-100 p-5 h-full overflow-y-auto'>
+    <div className={PageBaiscStyle}>
       {/* page title */}
       <div className='m-auto py-5'>
         <PageTitle

@@ -28,6 +28,7 @@ import { StatisticsCard } from "@/components/StatisticsCard"
 import { FcProcess } from "react-icons/fc";
 import { Loading } from "./components/order-table-loading"
 import { PAGE_SIZE } from "@/components/Pagination"
+import { PageBaiscStyle } from "@/app/style"
 export default function Orders() {
 
   const [keywords, setKeywords] = useState<string>('')
@@ -147,8 +148,7 @@ export default function Orders() {
   ]
 
   return (
-    <>
-      <div className='bg-gray-100 p-5 h-full overflow-y-auto'>
+      <div className={PageBaiscStyle}>
 
         {/* page title */}
         <div className='m-auto py-5'>
@@ -182,15 +182,13 @@ export default function Orders() {
             />
             <FilterButton clearFilterFn={resetFilter} FilterFn={handleFilter} />
           </div>
-
-          {/* table*/}
           {ordersQuery.isLoading &&
-            <div className='rounded-t-2xl border-t border-l border-r m-auto border-gray-200 overflow-y-auto'>
+            <div className='rounded-t-2xl border-t border-l border-r m-auto border-gray-200 '>
               <Loading headerList={ordersTableHeaders} parameterNumber={ordersTableHeaders.length} />
             </div>}
 
           {!ordersQuery.isLoading &&
-            <div className='rounded-t-2xl border-t border-l border-r m-auto border-gray-200 overflow-y-auto'>
+            <div className='rounded-t-2xl border-t border-l border-r m-auto border-gray-200 '>
               <OrdersTable orders={orders} headers={ordersTableHeaders} router={router} />
             </div>
           }
@@ -203,7 +201,5 @@ export default function Orders() {
 
         </div>
       </div>
-
-    </>
   )
 }

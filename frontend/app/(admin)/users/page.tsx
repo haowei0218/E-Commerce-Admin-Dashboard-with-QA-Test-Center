@@ -23,6 +23,7 @@ import { StatisticsCard } from '@/components/StatisticsCard'
 import Pagination from '@/components/Pagination'
 import { Loading } from './components/user-table-loading'
 import { PAGE_SIZE } from '@/components/Pagination'
+import { PageBaiscStyle } from '@/app/style'
 
 
 export default function Users() {
@@ -126,7 +127,7 @@ export default function Users() {
   const nextPageNumber = page * PAGE_SIZE > totalCount ? totalCount : page * PAGE_SIZE
 
   return (
-    <div className='bg-gray-100 p-5 h-full overflow-y-auto'>
+    <div className={PageBaiscStyle}>
       <div className='m-auto py-5'>
         <PageTitle
           children={

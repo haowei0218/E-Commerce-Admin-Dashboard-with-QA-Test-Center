@@ -118,8 +118,8 @@ export function OrdersTableRow({ order, router }: OrdersTableRowProps) {
 
 export function OrdersTable({ orders, router, headers }: OrdersTableProps) {
   return (
-    <div className="w-full overflow-x-auto rounded-lg border border-gray-200">
-      <table className="w-full min-w-[1150px] table-auto">
+    <div className="w-full min-w-0 overflow-x-auto rounded-lg border border-gray-200">
+      <table className="w-full table-auto">
         <thead className="bg-gray-50">
           <tr>
             {headers.map(({ headerName }) => (

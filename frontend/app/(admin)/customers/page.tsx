@@ -28,12 +28,14 @@ import { DateRange } from "react-day-picker"
 import { addDays } from "date-fns"
 import { PAGE_SIZE } from "@/components/Pagination"
 import { Loading } from "./components/CustomersTable-loading"
+import { PageBaiscStyle } from "@/app/style"
+
 export default function Customers() {
     const [keywords, setKeywords] = useState<string>("")
     const [customersStatus, setCustomersStatus] = useState<CustomerStatus | "All">('All')
     const [page, setPage] = useState<number>(1)
     const router = useRouter()
-    const [date, setDate] = React.useState<DateRange | undefined>(undefined)
+    const [date, setDate] = useState<DateRange | undefined>(undefined)
     const [filter, setFilter] = useState<fetchCustomerPayload>({
         keyword: "",
         status: "All",
@@ -135,7 +137,7 @@ export default function Customers() {
 
 
     return (
-        <div className='bg-gray-100 p-5 h-full overflow-y-auto'>
+        <div className={PageBaiscStyle}>
             {/* page title */}
             <div className='m-auto py-5'>
                 <PageTitle

@@ -3,6 +3,7 @@ import { fetchCustomerPayload } from './customers/basic.type'
 import { DashboardStatisticsPayload } from './dashboard/basic'
 import { orderFilterPayload, updateOrderNotePayload, updateOrderStatusPayload, updatePaymentStatusPayload, updateShippingStatusPayload } from './orders/base.type'
 import { filterProductPayload, productPayload, updateProductDetailsPayload, updateProductStatusPayload } from './products/products.base'
+import { OverViewPayload } from './reports/basic'
 
 export type APIPayload = {
   UserLogin: UserLoginPayload
@@ -43,6 +44,7 @@ export type APIPayload = {
   GetDaahboardStatistics: { input: DashboardStatisticsPayload }
   GetDashboardNeedAttention: { input: DashboardStatisticsPayload }
   GetOrderWithDashboard:{ input: DashboardStatisticsPayload }
+  GetReportsOverView:{input:OverViewPayload}
 
 
 }

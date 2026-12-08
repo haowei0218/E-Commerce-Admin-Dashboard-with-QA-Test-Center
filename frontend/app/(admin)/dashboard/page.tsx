@@ -26,6 +26,7 @@ import { useState } from 'react'
 import { Calendar } from '@/components/ui/calendar'
 import { format } from 'date-fns'
 import { DatePicker } from './components/DatePicker'
+import { PageBaiscStyle } from '@/app/style'
 
 const dashboardCards = [
   {
@@ -75,14 +76,14 @@ export default function Dashboard() {
   const statistics = dashboardStatisticsQuery.data?.InitDashboardStatistics
 
   const dashboardAttentionQuery = useQuery({
-    queryKey: ['dashboard-Attention',dateType],
+    queryKey: ['dashboard-Attention', dateType],
     queryFn: () => getDashboardAttention({ dateType: dateType })
   })
 
   const attention = dashboardAttentionQuery.data?.InitNeedAttentionList
 
   const dashboardOrderQuery = useQuery({
-    queryKey: ['dashboard-orders',dateType],
+    queryKey: ['dashboard-orders', dateType],
     queryFn: () => getOrderWithDashboard({ dateType: dateType })
   })
 
@@ -90,7 +91,7 @@ export default function Dashboard() {
 
 
   const ordersStatisticsQuery = useQuery({
-    queryKey: ['orders-statistics',dateType],
+    queryKey: ['orders-statistics', dateType],
     queryFn: () => getOrdersStatistics()
   })
 
@@ -158,8 +159,8 @@ export default function Dashboard() {
 
 
   return (
-    <div className='bg-gray-50 w-full h-full p-5'>
-      <div className='flex flex-col gap-2'>
+    <div className={PageBaiscStyle}>
+      <div className='flex flex-col gap-2 m-auto py-5'>
         <div className='flex items-center justify-between w-full'>
           <div>
             <h1 className='text-2xl'>

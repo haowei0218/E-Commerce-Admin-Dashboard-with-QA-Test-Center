@@ -29,14 +29,14 @@ export default function NavigationBar({
 
   }
   return (
-    <div className='NavigationBar w-[18%] flex flex-col gap-5 items-center h-full bg-[#0B1629]'>
+    <div className='w-[18%] flex flex-col gap-5 items-center h-full bg-[#0B1629]'>
       <div className='title w-62.5 min-h-20 flex justify-start items-center text-white'>
         <MdAdminPanelSettings className='text-blue-500 text-4xl' />
         <h1 className='text-base font-medium'>
           <strong>E-Commerce-Admin</strong>
         </h1>
       </div>
-      <div className='childrenbar w-62.5 gap-6 flex flex-col justify-center'>
+      <div className='w-62.5 gap-6 flex flex-col justify-center'>
         {navigationList.map((bar) => {
           if (bar.sidebarName === 'Logout') {
             return (
