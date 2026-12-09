@@ -6,7 +6,7 @@ import { exportCSV } from "@/lib/utils"
 import { useState } from "react"
 import { DateRange } from "react-day-picker"
 import { DatePickerWithRange } from "./components/DatePicker"
-import { startOfMonth, endOfMonth, subMonths, addMonths } from "date-fns"
+import { startOfMonth, endOfMonth, subMonths, addMonths,startOfDay } from "date-fns"
 import { useQuery, useQueries } from "@tanstack/react-query"
 import { fetchOrderPerformance, fetchReportsDailyRevenue, fetchReportsOrderStatusSummary, fetchReportsOverView, fetchReportsSalesOverView, fetchReportsTopProducts } from "@/lib/reports"
 
@@ -14,7 +14,7 @@ type ReportLabel = 'Overview' | 'Sales' | 'Orders' | 'Products' | 'Customers'
 const Labels: ReportLabel[] = ['Overview', 'Sales', 'Orders', 'Products', 'Customers']
 
 export default function Reports() {
-  const today = new Date()
+  const [today] = useState(() => startOfDay(new Date()))
   const startDateOfMonth = startOfMonth(today)
   const endDateOfMonth = today
   const [date, setDate] = useState<DateRange | undefined>({ from: startDateOfMonth, to: endDateOfMonth })
@@ -107,7 +107,8 @@ export default function Reports() {
           endDate
         })
       }
-    })
+    }),
+    ...queryOptions
   })
   const fourMonthsSalesData = fourMonthsSalesQueries.map(
     query => query.data
@@ -116,7 +117,8 @@ export default function Reports() {
   /**Orders數量統計 */
   const orderPerformanceQuery = useQuery({
     queryKey: ['reports-sales-orders-performance', date],
-    queryFn: () => fetchOrderPerformance({ startDate: date?.from?.toISOString(), endDate: date?.to?.toISOString() })
+    queryFn: () => fetchOrderPerformance({ startDate: date?.from?.toISOString(), endDate: date?.to?.toISOString() }),
+    ...queryOptions
   })
 
 
