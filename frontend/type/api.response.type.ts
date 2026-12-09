@@ -5,7 +5,7 @@ import { productResponse, getProductsResponse, createImageUrlToken, updateProduc
 import { activityLogResponse } from './acitve-log/activitylog.base'
 import { fetchCustomerPayload, fetchCustomersResponse, fetchCustomersStatisticsResponse, fetchCustomerByIdResponse } from './customers/basic.type'
 import { fetchDashboardNeedAttentionResponse, fetchDashboardStatisticsResponse, fetchOrderWithDashboardResponse } from './dashboard/basic'
-import { OverViewResponse } from './reports/basic'
+import { OverViewResponse, fetchReportsOrderStatusSummaryResponse, fetchReportTopProductResponse, fetchReportDailyRevenueResponse, fetchReportsSalesOverViewResponse, fetchOrdersPerformanceResponse } from './reports/basic'
 export type Response = {
   UserLogin: UserLoginResponse
   GetUsers: GetUsersResponse
@@ -46,5 +46,9 @@ export type Response = {
   GetDashboardNeedAttention: fetchDashboardNeedAttentionResponse
   GetOrderWithDashboard: fetchOrderWithDashboardResponse
   GetReportsOverView: OverViewResponse
-
+  GetReportsOrderStatusSummary: fetchReportsOrderStatusSummaryResponse
+  GetReportsTopProducts: fetchReportTopProductResponse
+  GetReportsDailyRevenue: fetchReportDailyRevenueResponse
+  GetReportsSalesOverView: fetchReportsSalesOverViewResponse
+  GetOrdersPerformance: fetchOrdersPerformanceResponse
 }

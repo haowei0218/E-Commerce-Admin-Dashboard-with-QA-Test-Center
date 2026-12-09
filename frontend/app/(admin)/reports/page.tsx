@@ -6,9 +6,9 @@ import { exportCSV } from "@/lib/utils"
 import { useState } from "react"
 import { DateRange } from "react-day-picker"
 import { DatePickerWithRange } from "./components/DatePicker"
-import { startOfMonth, endOfMonth } from "date-fns"
-import { useQuery } from "@tanstack/react-query"
-import { fetchReportsOverView } from "@/lib/reports"
+import { startOfMonth, endOfMonth, subMonths, addMonths } from "date-fns"
+import { useQuery, useQueries } from "@tanstack/react-query"
+import { fetchOrderPerformance, fetchReportsDailyRevenue, fetchReportsOrderStatusSummary, fetchReportsOverView, fetchReportsSalesOverView, fetchReportsTopProducts } from "@/lib/reports"
 
 type ReportLabel = 'Overview' | 'Sales' | 'Orders' | 'Products' | 'Customers'
 const Labels: ReportLabel[] = ['Overview', 'Sales', 'Orders', 'Products', 'Customers']
@@ -20,12 +20,104 @@ export default function Reports() {
   const [date, setDate] = useState<DateRange | undefined>({ from: startDateOfMonth, to: endDateOfMonth })
   const [label, setLabel] = useState<ReportLabel>('Overview')
 
+  const queryOptions = {
+    staleTime: Infinity,
+    gcTime: Infinity,
+    refetchOnWindowFocus: false,
+    refetchOnMount: false,
+    refetchOnReconnect: false,
+    retry: false,
+  }
+
+  /**報表總攬 */
   const reportsOverViewQuery = useQuery({
-    queryKey: ['reports-overview'],
-    queryFn: () => fetchReportsOverView({ startDate: date?.from?.toISOString(), endDate: date?.to?.toISOString() })
+    queryKey: ['reports-overview', date],
+    queryFn: () => fetchReportsOverView({ startDate: date?.from?.toISOString(), endDate: date?.to?.toISOString() }),
+    ...queryOptions
   })
 
-  
+  /**統計所有訂單狀態 */
+  const reportsOrderStatusSummaryQuery = useQuery({
+    queryKey: ['reports-order-status-summary', date],
+    queryFn: () => fetchReportsOrderStatusSummary({ startDate: date?.from?.toISOString(), endDate: date?.to?.toISOString() }),
+    ...queryOptions
+  })
+
+  /**銷售榜Top5產品*/
+  const reportsTopProductsQuery = useQuery({
+    queryKey: ['reports-top-products', date],
+    queryFn: () => fetchReportsTopProducts({ startDate: date?.from?.toISOString(), endDate: date?.to?.toISOString() }),
+    ...queryOptions
+  })
+
+
+  /**近30天內數據 每天銷售額*/
+  const reportsDailyRevenueQuery = useQuery({
+    queryKey: ['reports-daily-revenue', date],
+    queryFn: () => fetchReportsDailyRevenue({ startDate: date?.from?.toISOString(), endDate: date?.to?.toISOString() }),
+    ...queryOptions
+  })
+
+
+  /**銷售數據統計卡片 API */
+  const reportsSalesOverViewQuery = useQuery({
+    queryKey: ['reports-sales-overview', date],
+    queryFn: () => fetchReportsSalesOverView({ startDate: date?.from?.toISOString(), endDate: date?.to?.toISOString() }),
+    ...queryOptions
+  })
+
+
+
+  /**近兩季的數據 */
+  const currentComparisonStartDate = subMonths(new Date(), 3).toISOString()
+  const CurrentComparisonQuery = useQuery({
+    queryKey: ['reports-sales-overview', date],
+    queryFn: () => fetchReportsSalesOverView({ startDate: currentComparisonStartDate, endDate: date?.from?.toISOString() }),
+    ...queryOptions
+  })
+
+  const previousComparisonStartDate = subMonths(new Date(), 6).toISOString()
+  const PreviousComparisonQuery = useQuery({
+    queryKey: ['reports-sales-overview', date],
+    queryFn: () => fetchReportsSalesOverView({ startDate: previousComparisonStartDate, endDate: currentComparisonStartDate }),
+    ...queryOptions
+  })
+
+
+  /**近四個月的銷售數據 */
+  const fourMonthsSalesQueries = useQueries({
+    queries: Array.from({ length: 4 }, (_, index) => {
+      const month = subMonths(today, index)
+      const startDate = startOfMonth(month).toISOString()
+      const endDate = (
+        index === 0
+          ? today
+          : startOfMonth(addMonths(month, 1))
+      ).toISOString()
+
+      return {
+        ...queryOptions,
+        queryKey: [
+          'reports-sales-overview',
+          startDate,
+          endDate
+        ],
+        queryFn: () => fetchReportsSalesOverView({
+          startDate,
+          endDate
+        })
+      }
+    })
+  })
+  const fourMonthsSalesData = fourMonthsSalesQueries.map(
+    query => query.data
+  )
+
+  /**Orders數量統計 */
+  const orderPerformanceQuery = useQuery({
+    queryKey: ['reports-sales-orders-performance', date],
+    queryFn: () => fetchOrderPerformance({ startDate: date?.from?.toISOString(), endDate: date?.to?.toISOString() })
+  })
 
 
 

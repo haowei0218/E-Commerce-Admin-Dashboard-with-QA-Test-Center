@@ -29,4 +29,77 @@ export const OverViewResponse = gql`
 
 `
 
-export const MergeReportsTypeDefs = mergeTypeDefs([OverViewPayload, KPIBasicPointer, OverViewResponse])
+export const OrderStatusSummary = gql`
+    type OrderStatusSummary {
+        value:Int
+        share_value:Float
+    }
+
+`
+
+export const ReportOrderStatusSummaryResponse = gql`
+    type ReportOrderStatusSummaryResponse {
+        completed_orders:OrderStatusSummary
+        processing_orders:OrderStatusSummary
+        pending_orders:OrderStatusSummary
+        cancelled_orders:OrderStatusSummary
+    }
+`
+
+export const TopProduct = gql`
+    type TopProduct {
+        product_id:String
+        product_name:String
+        product_image_url:String
+        total_price:Float
+        total_quantity:Int
+    }
+`
+
+export const ReportsTopProductsResposne = gql`
+    type ReportsTopProductsResposne {
+        result:[TopProduct]
+    }
+`
+
+export const dailyRevenue = gql`
+    type dailyRevenue{
+        revenue:Int
+        date:String
+    }
+`
+
+export const ReportsDailyRevenueResponse = gql`
+    type ReportsDailyRevenueResponse {
+        result:[dailyRevenue]
+    }
+
+`
+
+export const SalesOverViewResponse = gql`
+    type SalesOverViewResponse {
+        GrossRevenue:KPIBasicPointer
+        NetRevenue:KPIBasicPointer
+        AverageOrderValue:KPIBasicPointer
+        RefundCount:KPIBasicPointer
+    }
+`
+
+export const OrderPerformance = gql`
+    type OrderPerformance {
+        current_value:Int
+        growth_rate: Float
+    }
+`
+
+export const OrderPerformanceResponse = gql`
+    type OrderPerformanceResponse {
+        total_orders:OrderPerformance
+        completed_orders:OrderPerformance
+        cancelled_orders:OrderPerformance
+        average_fulfillment_time:OrderPerformance
+    }
+`
+
+
+export const MergeReportsTypeDefs = mergeTypeDefs([OverViewPayload, KPIBasicPointer, OverViewResponse, OrderStatusSummary, ReportOrderStatusSummaryResponse, TopProduct, ReportsTopProductsResposne, dailyRevenue, ReportsDailyRevenueResponse, SalesOverViewResponse, OrderPerformance, OrderPerformanceResponse])

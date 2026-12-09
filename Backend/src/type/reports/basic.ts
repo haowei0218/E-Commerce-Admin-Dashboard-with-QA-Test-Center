@@ -16,3 +16,4 @@ export type OverViewResponse = {
     AverageOrderValue: KPIBasicPointer
     NewCustomers: KPIBasicPointer
 }
+

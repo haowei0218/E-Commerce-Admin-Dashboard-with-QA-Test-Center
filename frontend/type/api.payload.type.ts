@@ -43,8 +43,13 @@ export type APIPayload = {
   GetOrdersStatisticsByCustomerId: { id: string }
   GetDaahboardStatistics: { input: DashboardStatisticsPayload }
   GetDashboardNeedAttention: { input: DashboardStatisticsPayload }
-  GetOrderWithDashboard:{ input: DashboardStatisticsPayload }
-  GetReportsOverView:{input:OverViewPayload}
+  GetOrderWithDashboard: { input: DashboardStatisticsPayload }
+  GetReportsOverView: { input: OverViewPayload }
+  GetReportsOrderStatusSummary: { input: OverViewPayload }
+  GetReportsTopProducts: { input: OverViewPayload }
+  GetReportsDailyRevenue: { input: OverViewPayload }
+  GetReportsSalesOverView: { input: OverViewPayload }
+  GetOrdersPerformance: { input: OverViewPayload }
 
 
 }

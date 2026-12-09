@@ -2,6 +2,15 @@ import { APIPayload } from '@/type/api.payload.type'
 import { Response } from '@/type/api.response.type'
 import { DocumentNode } from 'graphql'
 
+export const queryOptions = {
+  staleTime: Infinity,
+  gcTime: Infinity,
+  refetchOnWindowFocus: false,
+  refetchOnMount: false,
+  refetchOnReconnect: false,
+  retry: false,
+}
+
 export async function fetchAPI<T extends keyof APIPayload>(
   apiUrl: string,
   queryString: string,
@@ -36,3 +45,4 @@ export async function fetchAPI<T extends keyof APIPayload>(
   }
   return result.data
 }
+
