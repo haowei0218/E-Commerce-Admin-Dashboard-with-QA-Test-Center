@@ -1,5 +1,5 @@
 import { gql } from "graphql-tag";
-import { OverViewResponse, OverViewPayload, ReportOrderStatusSummaryResponse, ReportsTopProductsResposne, ReportsDailyRevenueResponse, SalesOverViewResponse,OrderPerformanceResponse } from "./reports.type.js";
+import { OverViewResponse, OverViewPayload, ReportOrderStatusSummaryResponse, ReportsTopProductsResposne, ReportsDailyRevenueResponse, SalesOverViewResponse, OrderPerformanceResponse, ProductPerformanceViewKPIResponse, ProductPerformanceComparsionResponse,ProductPerformanceResponse } from "./reports.type.js";
 export const ReportsQuery = gql`
     ${OverViewResponse}
     ${OverViewPayload}
@@ -8,12 +8,18 @@ export const ReportsQuery = gql`
     ${ReportsDailyRevenueResponse}
     ${SalesOverViewResponse}
     ${OrderPerformanceResponse}
+    ${ProductPerformanceViewKPIResponse}
+    ${ProductPerformanceComparsionResponse}
+    ${ProductPerformanceResponse}
     type Query {
-        getReportOverView(input:OverViewPayload):OverViewResponse
-        getReportOrderStatusSummary(input:OverViewPayload):ReportOrderStatusSummaryResponse
-        getReportTopProducts(input:OverViewPayload):ReportsTopProductsResposne
-        getReportDailyRevenue(input:OverViewPayload):ReportsDailyRevenueResponse
-        getSalesOverView(input:OverViewPayload):SalesOverViewResponse
-        getOrderPerformance(input:OverViewPayload):OrderPerformanceResponse
+        getReportsOverView(input:OverViewPayload):OverViewResponse
+        getReportsOrderStatusSummary(input:OverViewPayload):ReportOrderStatusSummaryResponse
+        getReportsTopProducts(input:OverViewPayload):ReportsTopProductsResposne
+        getReportsDailyRevenue(input:OverViewPayload):ReportsDailyRevenueResponse
+        getReportsSalesOverView(input:OverViewPayload):SalesOverViewResponse
+        getReportsOrderPerformance(input:OverViewPayload):OrderPerformanceResponse
+        getReportsProductPerformanceOverView(input:OverViewPayload):ProductPerformanceViewKPIResponse
+        getReportsProductPerformanceComparsion(input:OverViewPayload):ProductPerformanceComparsionResponse
+        getReportsProductPerformance(input:OverViewPayload):ProductPerformanceResponse
     }
 `

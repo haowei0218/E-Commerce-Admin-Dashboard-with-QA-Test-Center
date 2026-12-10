@@ -101,5 +101,60 @@ export const OrderPerformanceResponse = gql`
     }
 `
 
+export const topProductResult = gql`
+    type topProductResult{
+        product_name:String
+        purchase_quantity:Int
+    }
+`
+export const ProductPerformanceKPIPointer = gql`
+    type ProductPerformanceKPIPointer {
+        current_value: Float
+        different_value: Float
+    }
 
-export const MergeReportsTypeDefs = mergeTypeDefs([OverViewPayload, KPIBasicPointer, OverViewResponse, OrderStatusSummary, ReportOrderStatusSummaryResponse, TopProduct, ReportsTopProductsResposne, dailyRevenue, ReportsDailyRevenueResponse, SalesOverViewResponse, OrderPerformance, OrderPerformanceResponse])
+
+`
+
+export const ProductPerformanceViewKPIResponse = gql`
+    type ProductPerformanceViewKPIResponse {
+        topProduct: topProductResult
+        ProductRevenueShare:ProductPerformanceKPIPointer
+        ProductSold:ProductPerformanceKPIPointer
+        refundedRate: ProductPerformanceKPIPointer
+    }
+`
+
+export const ProductPerformanceComparsionResponse = gql`
+    type ProductPerformanceComparsionResponse {
+        total_revenue:KPIBasicPointer
+        total_sales_products:KPIBasicPointer
+        average_product_price:KPIBasicPointer
+    }
+`
+
+export const productPerformance = gql`
+    type productPerformance {
+        product_id:String
+        product_name:String
+        product_sku:Int
+        product_image_url:String
+        current_quantity:Int
+        previous_quantity:Int
+        current_revenue:Int
+        previous_revenue:Int
+        growth_rate:Float
+        revenue_share:Float
+    }
+`
+
+export const ProductPerformanceResponse = gql`
+    type ProductPerformanceResponse {
+        result:[productPerformance]
+    }
+
+`
+
+
+
+export const MergeReportsTypeDefs = mergeTypeDefs([OverViewPayload, KPIBasicPointer, OverViewResponse, OrderStatusSummary, ReportOrderStatusSummaryResponse, TopProduct, ReportsTopProductsResposne, dailyRevenue, ReportsDailyRevenueResponse, SalesOverViewResponse, OrderPerformance, OrderPerformanceResponse, topProductResult, ProductPerformanceKPIPointer, ProductPerformanceViewKPIResponse, ProductPerformanceComparsionResponse, productPerformance, ProductPerformanceResponse])
