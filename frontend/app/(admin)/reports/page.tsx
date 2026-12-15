@@ -10,8 +10,8 @@ import { startOfMonth, endOfMonth, subMonths, addMonths, startOfDay } from "date
 import { useQuery, useQueries } from "@tanstack/react-query"
 import { fetchOrderPerformance, fetchReportsCustomersAnalyze, fetchReportsCustomersConversionRate, fetchReportsCustomerSegmentation, fetchReportsCustomersOverview, fetchReportsDailyRevenue, fetchReportsOrderStatusSummary, fetchReportsOverView, fetchReportsSalesOverView, fetchReportsTopProducts } from "@/lib/reports"
 
-type ReportLabel = 'Overview' | 'Sales' | 'Orders' | 'Products' | 'Customers'
-const Labels: ReportLabel[] = ['Overview', 'Sales', 'Orders', 'Products', 'Customers']
+type ReportLabel = 'Overview' | 'Sales' | 'Products' | 'Customers'
+const Labels: ReportLabel[] = ['Overview', 'Sales', 'Products', 'Customers']
 
 export default function Reports() {
   const [today] = useState(() => startOfDay(new Date()))
