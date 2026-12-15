@@ -50,6 +50,9 @@ export type APIPayload = {
   GetReportsDailyRevenue: { input: OverViewPayload }
   GetReportsSalesOverView: { input: OverViewPayload }
   GetOrdersPerformance: { input: OverViewPayload }
-
-
+  GetReportsCustomersOverView: { input: OverViewPayload }
+  GetReportsCustomerSegmentation: { input: OverViewPayload }
+  GetReportsCustomersAnalyze: { input: OverViewPayload }
+  GetConsumptionLevelTopCustomer: { input: OverViewPayload }
+  GetReportsConversionRate: { input: OverViewPayload }
 }

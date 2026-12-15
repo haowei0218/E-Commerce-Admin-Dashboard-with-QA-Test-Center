@@ -6,9 +6,9 @@ import { exportCSV } from "@/lib/utils"
 import { useState } from "react"
 import { DateRange } from "react-day-picker"
 import { DatePickerWithRange } from "./components/DatePicker"
-import { startOfMonth, endOfMonth, subMonths, addMonths,startOfDay } from "date-fns"
+import { startOfMonth, endOfMonth, subMonths, addMonths, startOfDay } from "date-fns"
 import { useQuery, useQueries } from "@tanstack/react-query"
-import { fetchOrderPerformance, fetchReportsDailyRevenue, fetchReportsOrderStatusSummary, fetchReportsOverView, fetchReportsSalesOverView, fetchReportsTopProducts } from "@/lib/reports"
+import { fetchOrderPerformance, fetchReportsCustomersAnalyze, fetchReportsCustomersConversionRate, fetchReportsCustomerSegmentation, fetchReportsCustomersOverview, fetchReportsDailyRevenue, fetchReportsOrderStatusSummary, fetchReportsOverView, fetchReportsSalesOverView, fetchReportsTopProducts } from "@/lib/reports"
 
 type ReportLabel = 'Overview' | 'Sales' | 'Orders' | 'Products' | 'Customers'
 const Labels: ReportLabel[] = ['Overview', 'Sales', 'Orders', 'Products', 'Customers']
@@ -121,6 +121,58 @@ export default function Reports() {
     ...queryOptions
   })
 
+
+  /**客戶報表總覽*/
+  const customersKPIQuery = useQuery({
+    queryKey: ['reports-customers-overview', date],
+    queryFn: () => fetchReportsCustomersOverview({ startDate: date?.from?.toISOString(), endDate: date?.to?.toISOString() }),
+    ...queryOptions
+  })
+
+  /**客戶分群報表*/
+  const customersSegmentationQuery = useQuery({
+    queryKey: ['reports-customers-segmentation', date],
+    queryFn: () => fetchReportsCustomerSegmentation({ startDate: date?.from?.toISOString(), endDate: date?.to?.toISOString() }),
+    ...queryOptions
+  })
+
+  /**客戶行為分析*/
+  const customersAnalyzeQuery = useQuery({
+    queryKey: ['reports-customers-analyze', date],
+    queryFn: () => fetchReportsCustomersAnalyze({ startDate: date?.from?.toISOString(), endDate: date?.to?.toISOString() }),
+    ...queryOptions
+  })
+
+
+  /**近四個月的客戶回購率 */
+  const fourMonthsCustomersConversionRateQueries = useQueries({
+    queries: Array.from({ length: 4 }, (_, index) => {
+      const month = subMonths(today, index)
+      const startDate = startOfMonth(month).toISOString()
+      const endDate = (
+        index === 0
+          ? today
+          : startOfMonth(addMonths(month, 1))
+      ).toISOString()
+
+      return {
+        ...queryOptions,
+        queryKey: [
+          'reports-custoemrs-conversion-rate',
+          startDate,
+          endDate
+        ],
+        queryFn: () => fetchReportsCustomersConversionRate({
+          startDate,
+          endDate
+        })
+      }
+    }),
+    ...queryOptions
+  })
+  const fourMonthsCustomersConversionRate = fourMonthsCustomersConversionRateQueries.map(
+    query => query.data
+  )
 
 
 

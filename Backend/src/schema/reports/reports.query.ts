@@ -1,5 +1,5 @@
 import { gql } from "graphql-tag";
-import { OverViewResponse, OverViewPayload, ReportOrderStatusSummaryResponse, ReportsTopProductsResposne, ReportsDailyRevenueResponse, SalesOverViewResponse, OrderPerformanceResponse, ProductPerformanceViewKPIResponse, ProductPerformanceComparsionResponse,ProductPerformanceResponse } from "./reports.type.js";
+import { OverViewResponse, OverViewPayload, ReportOrderStatusSummaryResponse, ReportsTopProductsResposne, ReportsDailyRevenueResponse, SalesOverViewResponse, OrderPerformanceResponse, ProductPerformanceViewKPIResponse, ProductPerformanceComparsionResponse, ProductPerformanceResponse, ReportsCustomersOverViewResponse, ReportsCustomerSegmentationResponse, ReportsCustomersAnalyzeConsumptionFrequencyResponse, ReportsConsumptionLevelTopCustomerResponse, ReportsCustomersConversionRateResponse } from "./reports.type.js";
 export const ReportsQuery = gql`
     ${OverViewResponse}
     ${OverViewPayload}
@@ -11,6 +11,11 @@ export const ReportsQuery = gql`
     ${ProductPerformanceViewKPIResponse}
     ${ProductPerformanceComparsionResponse}
     ${ProductPerformanceResponse}
+    ${ReportsCustomersOverViewResponse}
+    ${ReportsCustomerSegmentationResponse}
+    ${ReportsCustomersAnalyzeConsumptionFrequencyResponse}
+    ${ReportsConsumptionLevelTopCustomerResponse}
+    ${ReportsCustomersConversionRateResponse}
     type Query {
         getReportsOverView(input:OverViewPayload):OverViewResponse
         getReportsOrderStatusSummary(input:OverViewPayload):ReportOrderStatusSummaryResponse
@@ -21,5 +26,10 @@ export const ReportsQuery = gql`
         getReportsProductPerformanceOverView(input:OverViewPayload):ProductPerformanceViewKPIResponse
         getReportsProductPerformanceComparsion(input:OverViewPayload):ProductPerformanceComparsionResponse
         getReportsProductPerformance(input:OverViewPayload):ProductPerformanceResponse
+        getReportsCustomersOverView(input:OverViewPayload):ReportsCustomersOverViewResponse
+        getReportsCustomerSegmentation(input:OverViewPayload):ReportsCustomerSegmentationResponse
+        getReportsCustomersAnalyzeConsumptionFrequency(input:OverViewPayload):ReportsCustomersAnalyzeConsumptionFrequencyResponse
+        getReportsConsumptionLevelTopCustomers(input:OverViewPayload):ReportsConsumptionLevelTopCustomerResponse
+        getReportsCustomersConversionRate(input:OverViewPayload):ReportsCustomersConversionRateResponse
     }
 `

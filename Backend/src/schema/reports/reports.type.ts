@@ -154,7 +154,67 @@ export const ProductPerformanceResponse = gql`
     }
 
 `
+export const RepeatPurchaseRate = gql`
+    type RepeatPurchaseRate {
+        purchasing_customers:Int
+        returning_rate:Float
+    }
 
+`
 
+export const ReportsCustomersOverViewResponse = gql`
+    type ReportsCustomersOverViewResponse {
+        total_customers:KPIBasicPointer
+        new_signup_customers:KPIBasicPointer
+        returning_customers:KPIBasicPointer
+        repeat_purchase_rate:RepeatPurchaseRate
+    }
+`
 
-export const MergeReportsTypeDefs = mergeTypeDefs([OverViewPayload, KPIBasicPointer, OverViewResponse, OrderStatusSummary, ReportOrderStatusSummaryResponse, TopProduct, ReportsTopProductsResposne, dailyRevenue, ReportsDailyRevenueResponse, SalesOverViewResponse, OrderPerformance, OrderPerformanceResponse, topProductResult, ProductPerformanceKPIPointer, ProductPerformanceViewKPIResponse, ProductPerformanceComparsionResponse, productPerformance, ProductPerformanceResponse])
+export const segmentation = gql`
+    type segmentation {
+        customer_level:String
+        customer_count:Int
+        customer_share:Float
+        revenue_share:Float
+    }
+
+`
+
+export const ReportsCustomerSegmentationResponse = gql`
+    type ReportsCustomerSegmentationResponse {
+        result:[segmentation]
+        no_transaction_history_customer_count:Int
+    }
+`
+
+export const ReportsCustomersAnalyzeConsumptionFrequencyResponse = gql`
+    type ReportsCustomersAnalyzeConsumptionFrequencyResponse{
+        average_purchases_count:Float
+        average_transaction_value:Float
+    }
+`
+
+export const consumptionLevelTopCustomer = gql`
+    type consumptionLevelTopCustomer{
+        id:String
+        name:String
+        total_orders:Int
+        cumulative_spend_amount:Int
+    }
+`
+
+export const ReportsConsumptionLevelTopCustomerResponse = gql`
+    type ReportsConsumptionLevelTopCustomerResponse {
+        result:[consumptionLevelTopCustomer]
+    }
+`
+export const ReportsCustomersConversionRateResponse = gql`
+    type ReportsCustomersConversionRateResponse {
+        new_signup_customers:Int
+        returning_customers:Int
+        retruning_rate:String
+    }
+`
+
+export const MergeReportsTypeDefs = mergeTypeDefs([OverViewPayload, KPIBasicPointer, OverViewResponse, OrderStatusSummary, ReportOrderStatusSummaryResponse, TopProduct, ReportsTopProductsResposne, dailyRevenue, ReportsDailyRevenueResponse, SalesOverViewResponse, OrderPerformance, OrderPerformanceResponse, topProductResult, ProductPerformanceKPIPointer, ProductPerformanceViewKPIResponse, ProductPerformanceComparsionResponse, productPerformance, ProductPerformanceResponse, ReportsCustomersOverViewResponse, RepeatPurchaseRate, segmentation, ReportsCustomerSegmentationResponse, ReportsCustomersAnalyzeConsumptionFrequencyResponse, ReportsConsumptionLevelTopCustomerResponse, consumptionLevelTopCustomer, ReportsCustomersConversionRateResponse])

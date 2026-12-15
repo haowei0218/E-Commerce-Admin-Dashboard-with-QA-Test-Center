@@ -2,7 +2,7 @@ import { gql } from "@apollo/client";
 
 export const GET_REPORTS_OVERVIEW = /* GraphQL */`
 query getReportOverView($input: OverViewPayload) {
-  getReportOverView(input: $input) {
+  getReportsOverView(input: $input) {
     NetRevenue {
       current_value
       previous_period_value
@@ -37,7 +37,7 @@ query getReportOverView($input: OverViewPayload) {
 
 export const GET_REPROTS_ORDER_STATUS_SUMMARY = /* GraphQL */`
 query GetReportOrderStatusSummary($input: OverViewPayload) {
-  getReportOrderStatusSummary(input: $input) {
+  getReportsOrderStatusSummary(input: $input) {
     completed_orders {
       value
       share_value
@@ -61,7 +61,7 @@ query GetReportOrderStatusSummary($input: OverViewPayload) {
 
 export const GET_REPORTS_TOP_PRODUCTS = /* GraphQL */ `
 query GetReportTopProducts($input: OverViewPayload) {
-  getReportTopProducts(input: $input) {
+  getReportsTopProducts(input: $input) {
     result {
       product_id
       product_name
@@ -75,7 +75,7 @@ query GetReportTopProducts($input: OverViewPayload) {
 
 export const GET_REPORTS_DAILY_REVENUE = /* GraphQL */`
   query GetReportDailyRevenue($input: OverViewPayload) {
-  getReportDailyRevenue(input: $input) {
+  getReportsDailyRevenue(input: $input) {
     result {
       date
       revenue
@@ -87,7 +87,7 @@ export const GET_REPORTS_DAILY_REVENUE = /* GraphQL */`
 
 export const GET_REPORT_SALES_OVERVIEW = /* GraphQL */`
 query GetSalesOverView($input: OverViewPayload) {
-  getSalesOverView(input: $input) {
+  getReportsSalesOverView(input: $input) {
     GrossRevenue {
       current_value
       previous_period_value
@@ -118,7 +118,7 @@ query GetSalesOverView($input: OverViewPayload) {
 
 export const GET_ORDERS_PERFORMANCE = /* GraphQL */`
 query GetOrderPerformance($input: OverViewPayload) {
-  getOrderPerformance(input: $input) {
+  getReportsOrderPerformance(input: $input) {
     total_orders {
       current_value
       growth_rate
@@ -137,5 +137,79 @@ query GetOrderPerformance($input: OverViewPayload) {
     }
   }
 }
+`
 
+export const GET_REPORTS_CUSTOMERS_OVERVIEW = /* GraphQL */`
+query GetReportsCustomersOverView($input: OverViewPayload) {
+  getReportsCustomersOverView(input: $input) {
+    total_customers {
+      current_value
+      previous_period_value
+      different_value
+      growth_rate
+    }
+    new_signup_customers {
+      current_value
+      previous_period_value
+      different_value
+      growth_rate
+    }
+    returning_customers {
+      current_value
+      previous_period_value
+      different_value
+      growth_rate
+    }
+    repeat_purchase_rate {
+      purchasing_customers
+      returning_rate
+    }
+  }
+}
+`
+
+export const GET_REPORTS_CUSTOMERS_SEGMENTATION = /* GraphQL */`
+query GetReportsCustomerSegmentation($input: OverViewPayload) {
+  getReportsCustomerSegmentation(input: $input) {
+    result {
+      customer_level
+      customer_count
+      customer_share
+      revenue_share
+    }
+    no_transaction_history_customer_count
+  }
+}
+`
+
+export const GET_REPORTS_CUSTOMERS_ANALYZE = /* GraphQL */`
+query GetReportsCustomersAnalyzeConsumptionFrequency($input: OverViewPayload) {
+  getReportsCustomersAnalyzeConsumptionFrequency(input: $input) {
+    average_purchases_count
+    average_transaction_value
+  }
+}
+`
+
+export const GET_CONSUMPTION_LEVEL_TOP_CUSTOMER = /* GraphQL */`
+query GetReportsConsumptionLevelTopCustomers($input: OverViewPayload) {
+  getReportsConsumptionLevelTopCustomers(input: $input) {
+    result {
+      id
+      name
+      total_orders
+      cumulative_spend_amount
+    }
+  }
+}
+`
+
+export const GET_REPORTS_CUSTOMER_CONVERSION_RATE = /* GraphQL */`
+query GetReportsCustomersConversionRate($input: OverViewPayload) {
+  getReportsCustomersConversionRate(input: $input) {
+    new_signup_customers
+    returning_customers
+    retruning_rate
+  }
+}
 `

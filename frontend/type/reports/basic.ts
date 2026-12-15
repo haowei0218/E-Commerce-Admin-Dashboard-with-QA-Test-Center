@@ -85,3 +85,61 @@ export type fetchOrdersPerformanceResponse = {
         average_fulfillment_time: orderPerformance
     }
 }
+
+export type repeatPurchaseRate = {
+    purchasing_customers: number
+    returning_rate: number
+}
+
+export type segmentation = {
+    customer_level: string
+    customer_count: number
+    customer_share: number
+    revenue_share: number
+}
+
+export type fetchReportsCustomersSegmentationResponse = {
+    getReportsCustomerSegmentation: {
+        result: segmentation[]
+        no_transaction_history_customer_count: number
+    }
+
+}
+
+export type fetchReportsCustomersAnalyzeResponse = {
+    getReportsCustomersAnalyzeConsumptionFrequency: {
+        average_purchases_count: number
+        average_transaction_value: number
+    }
+}
+
+
+export type fetchReportsCustomersOverviewRespones = {
+    getReportsCustomersOverView: {
+        total_customers: KPIBasicPointer,
+        new_signup_customers: KPIBasicPointer,
+        returning_customers: KPIBasicPointer,
+        repeat_purchase_rate: repeatPurchaseRate
+    }
+}
+
+export type consumptionLevelTopCustomer = {
+    id: string
+    name: string
+    total_orders: number
+    cumulative_spend_amount: number
+}
+
+export type fetchConsumptionLevelTopCustomersResponse = {
+    getReportsConsumptionLevelTopCustomers: {
+        result: consumptionLevelTopCustomer[]
+    }
+}
+
+export type fetchReportsCustomersConversionRateResponse = {
+    getReportsCustomersConversionRate: {
+        new_signup_customers: number
+        returning_customers: number
+        retruning_rate: string
+    }
+}
