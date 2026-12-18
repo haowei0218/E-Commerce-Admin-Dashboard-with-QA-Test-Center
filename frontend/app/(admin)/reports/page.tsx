@@ -2,13 +2,26 @@
 import { PageBaiscStyle } from "@/app/style"
 import PageTitle from "@/components/ui/PageTitle"
 import { ExportButton } from "@/components/Button"
-import { exportCSV } from "@/lib/utils"
+import { exportCSV, formatDate } from "@/lib/utils"
 import { useState } from "react"
 import { DateRange } from "react-day-picker"
 import { DatePickerWithRange } from "./components/DatePicker"
-import { startOfMonth, endOfMonth, subMonths, addMonths, startOfDay } from "date-fns"
+import { startOfMonth, endOfMonth, subMonths, addMonths, startOfDay, addDays, subDays, differenceInCalendarDays } from "date-fns"
 import { useQuery, useQueries } from "@tanstack/react-query"
 import { fetchOrderPerformance, fetchReportsCustomersAnalyze, fetchReportsCustomersConversionRate, fetchReportsCustomerSegmentation, fetchReportsCustomersOverview, fetchReportsDailyRevenue, fetchReportsOrderStatusSummary, fetchReportsOverView, fetchReportsSalesOverView, fetchReportsTopProducts } from "@/lib/reports"
+import Image from "next/image"
+
+// orverview imports
+import { FaCoins } from "react-icons/fa";
+import { AiOutlineShoppingCart } from "react-icons/ai";
+import { FaTag } from "react-icons/fa6";
+import { HiUsers } from "react-icons/hi";
+import { RiLoopRightFill } from "react-icons/ri";
+import { Skeleton } from "@/components/ui/skeleton"
+import { ReportsKPICard } from "./components/KPICard"
+import { dailyRevenue, topProduct } from "@/type/reports/basic"
+import UsePagination from "@/components/Pagination"
+import ReportsOverview from "./components/ReportsOverview"
 
 type ReportLabel = 'Overview' | 'Sales' | 'Products' | 'Customers'
 const Labels: ReportLabel[] = ['Overview', 'Sales', 'Products', 'Customers']
@@ -19,7 +32,7 @@ export default function Reports() {
   const endDateOfMonth = today
   const [date, setDate] = useState<DateRange | undefined>({ from: startDateOfMonth, to: endDateOfMonth })
   const [label, setLabel] = useState<ReportLabel>('Overview')
-
+  const [page, setPage] = useState<number>(1)
   const queryOptions = {
     staleTime: Infinity,
     gcTime: Infinity,
@@ -29,34 +42,7 @@ export default function Reports() {
     retry: false,
   }
 
-  /**報表總攬 */
-  const reportsOverViewQuery = useQuery({
-    queryKey: ['reports-overview', date],
-    queryFn: () => fetchReportsOverView({ startDate: date?.from?.toISOString(), endDate: date?.to?.toISOString() }),
-    ...queryOptions
-  })
 
-  /**統計所有訂單狀態 */
-  const reportsOrderStatusSummaryQuery = useQuery({
-    queryKey: ['reports-order-status-summary', date],
-    queryFn: () => fetchReportsOrderStatusSummary({ startDate: date?.from?.toISOString(), endDate: date?.to?.toISOString() }),
-    ...queryOptions
-  })
-
-  /**銷售榜Top5產品*/
-  const reportsTopProductsQuery = useQuery({
-    queryKey: ['reports-top-products', date],
-    queryFn: () => fetchReportsTopProducts({ startDate: date?.from?.toISOString(), endDate: date?.to?.toISOString() }),
-    ...queryOptions
-  })
-
-
-  /**近30天內數據 每天銷售額*/
-  const reportsDailyRevenueQuery = useQuery({
-    queryKey: ['reports-daily-revenue', date],
-    queryFn: () => fetchReportsDailyRevenue({ startDate: date?.from?.toISOString(), endDate: date?.to?.toISOString() }),
-    ...queryOptions
-  })
 
 
   /**銷售數據統計卡片 API */
@@ -176,6 +162,8 @@ export default function Reports() {
 
 
 
+
+
   return (
     <div className={PageBaiscStyle}>
       <div className='m-auto py-5'>
@@ -191,7 +179,7 @@ export default function Reports() {
         />
       </div>
 
-      <div className="border-b border-b-gray-200 px-1 flex gap-10">
+      <div className="border-b border-b-gray-200 px-1 flex gap-10 mb-5">
         {
           Labels.map((Label: ReportLabel) =>
             <button key={Label} className="font-bold text-gray-700 text-lg hover:text-blue-600 hover:border-b-2 hover:border-b-blue-600 p-2" onClick={() => setLabel(Label)}>
@@ -199,6 +187,21 @@ export default function Reports() {
             </button>)
         }
       </div>
+
+      {
+        label === 'Overview' && <ReportsOverview dateRange={date} page={page} pageController={setPage} today={today} />
+
+      }
+      {
+        label === 'Sales' && <p>sales sub page</p>
+
+      }
+
+
+
+
+
+
     </div>
   )
 }

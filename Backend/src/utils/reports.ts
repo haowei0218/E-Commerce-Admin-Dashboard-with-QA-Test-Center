@@ -1,4 +1,4 @@
-import { OverViewPayload } from "../type/reports/basic.js";
+import { OverViewPayload, ReportsDailyRevenuePayload } from "../type/reports/basic.js";
 import { ServerContext } from "../type/admin-users/basic.js";
 import { getOrdersResponse } from "../schema/orders/orders.type.js";
 
@@ -252,21 +252,47 @@ export async function fetchReportsTopProducts(
 }
 
 export async function fetchDailyRevenue(
-    payload: OverViewPayload,
+    payload: ReportsDailyRevenuePayload,
     context: ServerContext,
 ) {
     const { range } = getCurrentDate();
+    const page = payload.page < 1 ? 1 : payload.page
+    const pageSize = payload.pageSize < 1 ? 4 : payload.pageSize
+    const offset = (page - 1) * payload.pageSize
     const dailyRevenueQuery = await context.db.query(
         `
+        WITH dates AS (
+            SELECT generate_series(
+                $1::date::timestamp,
+                $2::date::timestamp,
+                INTERVAL '1 day'
+            )::date AS date
+            ORDER BY date DESC
+            LIMIT $3
+            OFFSET $4
+        )
+
         SELECT
-            (created_at AT TIME ZONE 'Asia/Taipei')::date AS date,
-            SUM(total_amount) AS revenue
-            FROM orders
-        WHERE ${range}
-        GROUP BY date
-        ORDER BY date DESC 
+            TO_CHAR(d.date, 'YYYY-MM-DD') AS date,
+            COALESCE(SUM(o.total_amount), 0) AS revenue
+        FROM dates AS d
+        LEFT JOIN orders AS o
+            ON o.created_at >= (
+                d.date::timestamp AT TIME ZONE 'Asia/Taipei'
+            )
+            AND o.created_at < (
+                (d.date + 1)::timestamp AT TIME ZONE 'Asia/Taipei'
+            )
+            AND o.payment_status = 'paid'
+        GROUP BY d.date
+        ORDER BY d.date DESC
         `,
-        [payload.startDate, payload.endDate],
+        [
+            payload.startDate,
+            payload.endDate,
+            pageSize,
+            offset
+        ],
     );
     return {
         result: dailyRevenueQuery.rows,

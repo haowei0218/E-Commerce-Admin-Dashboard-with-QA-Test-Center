@@ -74,7 +74,7 @@ query GetReportTopProducts($input: OverViewPayload) {
 `
 
 export const GET_REPORTS_DAILY_REVENUE = /* GraphQL */`
-  query GetReportDailyRevenue($input: OverViewPayload) {
+  query GetReportDailyRevenue($input: ReportsDailyRevenuePayload) {
   getReportsDailyRevenue(input: $input) {
     result {
       date

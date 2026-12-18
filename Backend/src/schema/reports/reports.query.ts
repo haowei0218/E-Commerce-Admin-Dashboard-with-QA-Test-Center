@@ -1,5 +1,5 @@
 import { gql } from "graphql-tag";
-import { OverViewResponse, OverViewPayload, ReportOrderStatusSummaryResponse, ReportsTopProductsResposne, ReportsDailyRevenueResponse, SalesOverViewResponse, OrderPerformanceResponse, ProductPerformanceViewKPIResponse, ProductPerformanceComparsionResponse, ProductPerformanceResponse, ReportsCustomersOverViewResponse, ReportsCustomerSegmentationResponse, ReportsCustomersAnalyzeConsumptionFrequencyResponse, ReportsConsumptionLevelTopCustomerResponse, ReportsCustomersConversionRateResponse } from "./reports.type.js";
+import { OverViewResponse, OverViewPayload, ReportOrderStatusSummaryResponse, ReportsTopProductsResposne, ReportsDailyRevenueResponse, SalesOverViewResponse, OrderPerformanceResponse, ProductPerformanceViewKPIResponse, ProductPerformanceComparsionResponse, ProductPerformanceResponse, ReportsCustomersOverViewResponse, ReportsCustomerSegmentationResponse, ReportsCustomersAnalyzeConsumptionFrequencyResponse, ReportsConsumptionLevelTopCustomerResponse, ReportsCustomersConversionRateResponse, ReportsDailyRevenuePayload } from "./reports.type.js";
 export const ReportsQuery = gql`
     ${OverViewResponse}
     ${OverViewPayload}
@@ -16,11 +16,12 @@ export const ReportsQuery = gql`
     ${ReportsCustomersAnalyzeConsumptionFrequencyResponse}
     ${ReportsConsumptionLevelTopCustomerResponse}
     ${ReportsCustomersConversionRateResponse}
+    ${ReportsDailyRevenuePayload}
     type Query {
         getReportsOverView(input:OverViewPayload):OverViewResponse
         getReportsOrderStatusSummary(input:OverViewPayload):ReportOrderStatusSummaryResponse
         getReportsTopProducts(input:OverViewPayload):ReportsTopProductsResposne
-        getReportsDailyRevenue(input:OverViewPayload):ReportsDailyRevenueResponse
+        getReportsDailyRevenue(input:ReportsDailyRevenuePayload):ReportsDailyRevenueResponse
         getReportsSalesOverView(input:OverViewPayload):SalesOverViewResponse
         getReportsOrderPerformance(input:OverViewPayload):OrderPerformanceResponse
         getReportsProductPerformanceOverView(input:OverViewPayload):ProductPerformanceViewKPIResponse

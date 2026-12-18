@@ -1,4 +1,4 @@
-import { OverViewPayload } from "@/type/reports/basic";
+import { OverViewPayload, ReportsDailyRevenuePayload } from "@/type/reports/basic";
 import { Response } from "@/type/api.response.type";
 import { fetchAPI } from "./api-hook";
 import { apiUrl } from "./utils";
@@ -20,7 +20,7 @@ export async function fetchReportsTopProducts(payload: OverViewPayload): Promise
     return result
 }
 
-export async function fetchReportsDailyRevenue(payload: OverViewPayload): Promise<Response['GetReportsDailyRevenue']> {
+export async function fetchReportsDailyRevenue(payload: ReportsDailyRevenuePayload): Promise<Response['GetReportsDailyRevenue']> {
     const result = await fetchAPI<'GetReportsDailyRevenue'>(apiUrl, GET_REPORTS_DAILY_REVENUE, { input: payload })
     return result
 }

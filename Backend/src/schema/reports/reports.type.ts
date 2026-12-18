@@ -69,6 +69,15 @@ export const dailyRevenue = gql`
     }
 `
 
+export const ReportsDailyRevenuePayload = gql`
+    input ReportsDailyRevenuePayload {
+        startDate:String
+        endDate:String
+        page:Int
+        pageSize:Int
+    }
+`
+
 export const ReportsDailyRevenueResponse = gql`
     type ReportsDailyRevenueResponse {
         result:[dailyRevenue]
@@ -217,4 +226,4 @@ export const ReportsCustomersConversionRateResponse = gql`
     }
 `
 
-export const MergeReportsTypeDefs = mergeTypeDefs([OverViewPayload, KPIBasicPointer, OverViewResponse, OrderStatusSummary, ReportOrderStatusSummaryResponse, TopProduct, ReportsTopProductsResposne, dailyRevenue, ReportsDailyRevenueResponse, SalesOverViewResponse, OrderPerformance, OrderPerformanceResponse, topProductResult, ProductPerformanceKPIPointer, ProductPerformanceViewKPIResponse, ProductPerformanceComparsionResponse, productPerformance, ProductPerformanceResponse, ReportsCustomersOverViewResponse, RepeatPurchaseRate, segmentation, ReportsCustomerSegmentationResponse, ReportsCustomersAnalyzeConsumptionFrequencyResponse, ReportsConsumptionLevelTopCustomerResponse, consumptionLevelTopCustomer, ReportsCustomersConversionRateResponse])
+export const MergeReportsTypeDefs = mergeTypeDefs([OverViewPayload, KPIBasicPointer, OverViewResponse, OrderStatusSummary, ReportOrderStatusSummaryResponse, TopProduct, ReportsTopProductsResposne, dailyRevenue, ReportsDailyRevenueResponse, SalesOverViewResponse, OrderPerformance, OrderPerformanceResponse, topProductResult, ProductPerformanceKPIPointer, ProductPerformanceViewKPIResponse, ProductPerformanceComparsionResponse, productPerformance, ProductPerformanceResponse, ReportsCustomersOverViewResponse, RepeatPurchaseRate, segmentation, ReportsCustomerSegmentationResponse, ReportsCustomersAnalyzeConsumptionFrequencyResponse, ReportsConsumptionLevelTopCustomerResponse, consumptionLevelTopCustomer, ReportsCustomersConversionRateResponse, ReportsDailyRevenuePayload])

@@ -3,7 +3,7 @@ import { fetchCustomerPayload } from './customers/basic.type'
 import { DashboardStatisticsPayload } from './dashboard/basic'
 import { orderFilterPayload, updateOrderNotePayload, updateOrderStatusPayload, updatePaymentStatusPayload, updateShippingStatusPayload } from './orders/base.type'
 import { filterProductPayload, productPayload, updateProductDetailsPayload, updateProductStatusPayload } from './products/products.base'
-import { OverViewPayload } from './reports/basic'
+import { OverViewPayload, ReportsDailyRevenuePayload } from './reports/basic'
 
 export type APIPayload = {
   UserLogin: UserLoginPayload
@@ -47,7 +47,7 @@ export type APIPayload = {
   GetReportsOverView: { input: OverViewPayload }
   GetReportsOrderStatusSummary: { input: OverViewPayload }
   GetReportsTopProducts: { input: OverViewPayload }
-  GetReportsDailyRevenue: { input: OverViewPayload }
+  GetReportsDailyRevenue: { input: ReportsDailyRevenuePayload }
   GetReportsSalesOverView: { input: OverViewPayload }
   GetOrdersPerformance: { input: OverViewPayload }
   GetReportsCustomersOverView: { input: OverViewPayload }

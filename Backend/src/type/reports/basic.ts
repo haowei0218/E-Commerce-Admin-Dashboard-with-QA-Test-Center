@@ -10,6 +10,13 @@ export type OverViewPayload = {
     endDate: string
 }
 
+export type ReportsDailyRevenuePayload = {
+    startDate: string
+    endDate: string
+    page:number
+    pageSize:number
+}
+
 export type OverViewResponse = {
     NetRevenue: KPIBasicPointer
     TotalOrders: KPIBasicPointer

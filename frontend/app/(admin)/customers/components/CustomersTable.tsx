@@ -79,6 +79,7 @@ export const checkStock = (stock: number) => {
     }
 }
 
+
 export function ProductQuickAction({ id, productImage, productName, productSku }: { id: string, productImage: string, productName: string, productSku: string }) {
     const [open, setOpen] = useState(false)
     const [submitting, setSubmitStatus] = useState(false)
@@ -145,19 +146,17 @@ export function ProductQuickAction({ id, productImage, productName, productSku }
 }
 
 
+
 export function CustomersTableRow(tableRowProps: customerTableRow) {
     const customer = tableRowProps.customer
 
     return (
         <tr className="border-b border-gray-200 transition-colors hover:bg-gray-50">
-
-
             <td className="px-4 py-3 align-middle">
                 <span className="inline-block whitespace-nowrap rounded-md bg-gray-200 px-2 py-1 text-sm text-gray-600">
                     {customer.id}
                 </span>
             </td>
-
             <td className="px-4 py-3 align-middle">
                 <span className="inline-block whitespace-nowrap rounded-md bg-gray-200 px-2 py-1 text-sm text-gray-600">
                     {customer.name}
@@ -169,8 +168,6 @@ export function CustomersTableRow(tableRowProps: customerTableRow) {
                     {customer.email}
                 </span>
             </td>
-
-
             <td className="px-4 py-3 align-middle">
                 <span className="whitespace-nowrap text-sm font-semibold">
                     {customer.phone}
@@ -190,7 +187,6 @@ export function CustomersTableRow(tableRowProps: customerTableRow) {
                     {customer.status}
                 </span>
             </td>
-
             {/* Created At */}
             <td className="px-4 py-3 align-middle">
                 <span className="whitespace-nowrap text-sm text-gray-600">
@@ -235,7 +231,6 @@ export function CustomersTable(tableProps: customersTableProps) {
                         ))}
                     </tr>
                 </thead>
-
                 <tbody className="bg-white">
                     {tableProps.customers.map((customer) => (
                         <CustomersTableRow
@@ -245,7 +240,6 @@ export function CustomersTable(tableProps: customersTableProps) {
                         />
                     ))}
                 </tbody>
-
             </table>
         </div>
     )

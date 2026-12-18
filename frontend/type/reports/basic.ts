@@ -12,8 +12,15 @@ export type OverViewPayload = {
     endDate: string | undefined
 }
 
+export type ReportsDailyRevenuePayload = {
+    startDate: string | undefined
+    endDate: string | undefined
+    page: number
+    pageSize: number
+}
+
 export type OverViewResponse = {
-    getReportOverView: {
+    getReportsOverView: {
         NetRevenue: KPIBasicPointer
         TotalOrders: KPIBasicPointer
         AverageOrderValue: KPIBasicPointer
@@ -28,7 +35,7 @@ export type OrderStatusSummary = {
 }
 
 export type fetchReportsOrderStatusSummaryResponse = {
-    getReportOrderStatusSummary: {
+    getReportsOrderStatusSummary: {
         completed_orders: OrderStatusSummary
         processing_orders: OrderStatusSummary
         pending_orders: OrderStatusSummary
@@ -47,7 +54,7 @@ export type topProduct = {
 
 
 export type fetchReportTopProductResponse = {
-    getReportTopProducts: {
+    getReportsTopProducts: {
         result: topProduct[]
     }
 }
@@ -58,13 +65,13 @@ export type dailyRevenue = {
 }
 
 export type fetchReportDailyRevenueResponse = {
-    getReportDailyRevenue: {
+    getReportsDailyRevenue: {
         result: dailyRevenue[]
     }
 }
 
 export type fetchReportsSalesOverViewResponse = {
-    getSalesOverView: {
+    getReportsSalesOverView: {
         GrossRevenue: KPIBasicPointer,
         NetRevenue: KPIBasicPointer,
         AverageOrderValue: KPIBasicPointer,
@@ -78,7 +85,7 @@ export type orderPerformance = {
 }
 
 export type fetchOrdersPerformanceResponse = {
-    getOrderPerformance: {
+    getReportsOrderPerformance: {
         total_orders: orderPerformance
         completed_orders: orderPerformance
         cancelled_orders: orderPerformance

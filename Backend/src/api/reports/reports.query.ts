@@ -1,7 +1,7 @@
 import { filterProductPayload } from "../../type/products/basic.js";
 import { ServerContext } from "../../type/admin-users/basic.js";
 import { fetchProductById, fetchProducts, fetchProductsStatistics } from "../../utils/products.js";
-import { OverViewPayload } from "../../type/reports/basic.js";
+import { OverViewPayload, ReportsDailyRevenuePayload } from "../../type/reports/basic.js";
 import { fetchDailyRevenue, fetchOrderPerformance, fetchOverViewKPI, fetchProductPerformance, fetchProductPerformanceComparsion, fetchReportOrderStatusSummary, fetchReportsTopProducts, fetchSalesOverViewKPI, fetProductPerformanceViewKPI, fetchReportsCustomersOverviewKPI, fetchReportsCustomersSegmentation, fetchReportsCustomersAnalyzeConsumptionFrequency, fetchConsumptionLevelTopCustomers, fetchReportCustomersConversionRate } from "../../utils/reports.js";
 export const ReportQueryResolvers = {
     Query: {
@@ -14,7 +14,7 @@ export const ReportQueryResolvers = {
         getReportsTopProducts: async (_parent: unknown, { input }: { input: OverViewPayload }, context: ServerContext) => {
             return fetchReportsTopProducts(input, context)
         },
-        getReportsDailyRevenue: async (_parent: unknown, { input }: { input: OverViewPayload }, context: ServerContext) => {
+        getReportsDailyRevenue: async (_parent: unknown, { input }: { input: ReportsDailyRevenuePayload }, context: ServerContext) => {
             return fetchDailyRevenue(input, context)
         },
         getReportsSalesOverView: async (_parent: unknown, { input }: { input: OverViewPayload }, context: ServerContext) => {
