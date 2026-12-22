@@ -16,7 +16,7 @@ type card = {
 
 const upIcon = 'text-xl text-green-500 '
 const downIcon = 'text-xl text-red-500'
-const noDisplayCoinIcon = ['Total Orders', 'New Customers']
+const noDisplayCoinIcon = ['Total Orders', 'New Customers', 'Revenue Count']
 export function ReportsKPICard({ cardList }: { cardList: card[] }) {
     return (
         <div className='flex gap-2 justify-between items-center'>
@@ -36,7 +36,7 @@ export function ReportsKPICard({ cardList }: { cardList: card[] }) {
                             <h2 className='text-[16px] text-gray-500 font-bold'>
                                 {card.title}
                             </h2>
-                            <p className='text-3xl font-bold'>{noDisplayCoinIcon.includes(card.title) ? "" : "$"}{card.data?.current_value ??"  -"}</p>
+                            <p className='text-3xl font-bold'>{noDisplayCoinIcon.includes(card.title) ? "" : "$"}{card.data?.current_value ?? "  -"}</p>
                             <div className="flex gap-2 items-center">
                                 <p className='text-sm font-bold text-slate-500 line-clamp-1'>
                                     vs. previous period

@@ -22,6 +22,7 @@ import { ReportsKPICard } from "./components/KPICard"
 import { dailyRevenue, topProduct } from "@/type/reports/basic"
 import UsePagination from "@/components/Pagination"
 import ReportsOverview from "./components/ReportsOverview"
+import ReportsSales from "./components/ReportsSales"
 
 type ReportLabel = 'Overview' | 'Sales' | 'Products' | 'Customers'
 const Labels: ReportLabel[] = ['Overview', 'Sales', 'Products', 'Customers']
@@ -193,7 +194,7 @@ export default function Reports() {
 
       }
       {
-        label === 'Sales' && <p>sales sub page</p>
+        label === 'Sales' && <ReportsSales dateRange={date} page={page} pageController={setPage} today={today} />
 
       }
 

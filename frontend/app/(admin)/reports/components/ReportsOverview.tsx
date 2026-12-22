@@ -42,6 +42,23 @@ export function DailyRevenueTable({ dailyRevenueList, prev, next, totalCount, pa
                 </tr>
             </thead>
             <tbody>
+                {!dailyRevenueList && Array.from({ length: 4 }, (_, index) => {
+                    return (
+                        <tr
+                            key={index}
+                            className="border-b border-gray-200 w-full"
+                        >
+                            <td className="p-3 align-middle ">
+                                載入日期中....
+                            </td>
+
+                            <td className="p-3 text-left font-bold">
+                                NTD$ -----
+                            </td>
+                        </tr>
+                    )
+                })
+                }
                 {dailyRevenueList?.map((data: dailyRevenue) => (
                     <tr
                         key={data.date}
