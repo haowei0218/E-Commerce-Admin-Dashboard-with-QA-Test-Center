@@ -20,7 +20,7 @@ import { CiCircleCheck } from "react-icons/ci";
 import { MdCancel } from "react-icons/md";
 import { IoTime } from "react-icons/io5";
 
-export default function ReportsSales({ dateRange, page, pageController, today }: { dateRange: DateRange | undefined, page: number, pageController: Dispatch<SetStateAction<number>>, today: Date }) {
+export default function ReportsSales({ dateRange, today }: { dateRange: DateRange | undefined, today: Date }) {
 
     /**銷售數據統計卡片 API */
     const reportsSalesOverViewQuery = useQuery({
@@ -333,7 +333,7 @@ export default function ReportsSales({ dateRange, page, pageController, today }:
 
                 </div>
 
-                <div className="p-3 bg-white rounded-lg mt-5 flex-1.5">
+                <div className="p-3 bg-white rounded-lg mt-5 flex-1">
                     <h1 className="text-black font-bold text-xl">
                         Order Performance
                     </h1>
@@ -342,7 +342,7 @@ export default function ReportsSales({ dateRange, page, pageController, today }:
                     <div className="">
                         {orderPerformanceList?.map((data: orderPerformanceType) => {
                             return (
-                                <div className="flex items-center p-3">
+                                <div className="flex items-center p-3" key={Math.random() * 999999}>
                                     <div className="flex items-center gap-2">
                                         <div className={`${data.iconStyle} text-xl rounded-full p-2`}>
                                             {data.icon}

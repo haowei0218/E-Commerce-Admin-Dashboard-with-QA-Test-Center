@@ -23,6 +23,7 @@ import { dailyRevenue, topProduct } from "@/type/reports/basic"
 import UsePagination from "@/components/Pagination"
 import ReportsOverview from "./components/ReportsOverview"
 import ReportsSales from "./components/ReportsSales"
+import ReportsProducts from "./components/ReportsProducts"
 
 type ReportLabel = 'Overview' | 'Sales' | 'Products' | 'Customers'
 const Labels: ReportLabel[] = ['Overview', 'Sales', 'Products', 'Customers']
@@ -188,20 +189,9 @@ export default function Reports() {
             </button>)
         }
       </div>
-
-      {
-        label === 'Overview' && <ReportsOverview dateRange={date} page={page} pageController={setPage} today={today} />
-
-      }
-      {
-        label === 'Sales' && <ReportsSales dateRange={date} page={page} pageController={setPage} today={today} />
-
-      }
-
-
-
-
-
+      {label === 'Overview' && <ReportsOverview dateRange={date} page={page} pageController={setPage} today={today} />}
+      {label === 'Sales' && <ReportsSales dateRange={date} today={today} />}
+      {label === 'Products' && <ReportsProducts dateRange={date} />}
 
     </div>
   )
