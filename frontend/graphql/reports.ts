@@ -106,12 +106,18 @@ query GetSalesOverView($input: OverViewPayload) {
       different_value
       growth_rate
     }
-    RefundCount {
+    RefundRate {
       current_value
       previous_period_value
       different_value
       growth_rate
     }
+    TotalOrders {
+      current_value
+      previous_period_value
+      different_value
+      growth_rate
+    } 
   }
 }
 `

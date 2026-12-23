@@ -90,7 +90,8 @@ export const SalesOverViewResponse = gql`
         GrossRevenue:KPIBasicPointer
         NetRevenue:KPIBasicPointer
         AverageOrderValue:KPIBasicPointer
-        RefundCount:KPIBasicPointer
+        RefundRate:KPIBasicPointer
+        TotalOrders:KPIBasicPointer
     }
 `
 

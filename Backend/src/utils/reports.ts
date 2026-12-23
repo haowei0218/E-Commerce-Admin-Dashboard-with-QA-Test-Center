@@ -371,6 +371,63 @@ export async function fetchSalesOverViewKPI(
 
     const RefundRateQuery = await context.db.query(
         `
+            SELECT
+                current_value,
+                previous_period_value,
+                (current_value - previous_period_value) AS different_value,
+                ROUND(
+                    (current_value - previous_period_value)::numeric / NULLIF(previous_period_value, 0) * 100,
+                    2
+                ) AS growth_rate
+            FROM
+                (
+                    SELECT
+                        (
+                            SELECT
+                                ROUND(
+                                    COUNT(*) FILTER (
+                                        WHERE
+                                            payment_status = 'refunded'
+                                    )::numeric / NULLIF(
+                                        COUNT(*) FILTER (
+                                            WHERE
+                                                payment_status IN ('paid', 'refunded')
+                                        ),
+                                        0
+                                    ) * 100,
+                                    2
+                                )
+                            FROM
+                                orders
+                            WHERE
+                                ${range}
+                        ) AS current_value,
+                        (
+                            SELECT
+                                ROUND(
+                                    COUNT(*) FILTER (
+                                        WHERE
+                                            payment_status = 'refunded'
+                                    )::numeric / NULLIF(
+                                        COUNT(*) FILTER (
+                                            WHERE
+                                                payment_status IN ('paid', 'refunded')
+                                        ),
+                                        0
+                                    ) * 100,
+                                    2
+                                )
+                            FROM
+                                orders
+                            WHERE
+                                ${previousPeriodRange}
+                        ) AS previous_period_value
+                ) AS revenue
+        `,
+        [payload.startDate, payload.endDate],
+    );
+
+    const totalOrders = await context.db.query(`
         SELECT
             current_value,
             previous_period_value,
@@ -383,19 +440,20 @@ export async function fetchSalesOverViewKPI(
             ) AS growth_rate
         FROM (
             SELECT
-            (select COUNT(*) from orders where payment_status='refunded' and ${range}) as current_value ,
-            (select COUNT(*) from orders where payment_status='refunded' and ${previousPeriodRange}) as previous_period_value
+            (select COUNT(*) from orders where order_status='completed' and ${range}) as current_value ,
+            (select COUNT(*) from orders where order_status='completed' and ${previousPeriodRange}) as previous_period_value
             ) AS revenue
                 
         `,
         [payload.startDate, payload.endDate],
-    );
+    )
 
     return {
         GrossRevenue: GrossRevenueQuery.rows[0],
         NetRevenue: NetRevenueQuery.rows[0],
         AverageOrderValue: AverageOrderValueQuery.rows[0],
-        RefundCount: RefundRateQuery.rows[0],
+        RefundRate: RefundRateQuery.rows[0],
+        TotalOrders: totalOrders.rows[0]
     };
 }
 

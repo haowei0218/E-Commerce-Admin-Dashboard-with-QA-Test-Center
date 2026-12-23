@@ -2,7 +2,7 @@ import { ReportsKPICard } from "./KPICard";
 import { card } from "../type";
 import { fetchReportsSalesOverView, fetchOrderPerformance } from "@/lib/reports";
 import { queryOptions } from "@/lib/api-hook";
-import { useQuery } from "@tanstack/react-query";
+import { dataTagErrorSymbol, useQuery } from "@tanstack/react-query";
 import { DateRange } from "react-day-picker";
 import { Dispatch, SetStateAction } from "react";
 import { subMonths, addDays, startOfDay, startOfMonth, addMonths } from "date-fns";
@@ -15,6 +15,10 @@ import { FaArrowTrendUp } from "react-icons/fa6";
 import { FaArrowTrendDown } from "react-icons/fa6";
 import { currencyFormatter } from "@/lib/utils";
 import { useQueries } from "@tanstack/react-query";
+import { CiShoppingCart } from "react-icons/ci";
+import { CiCircleCheck } from "react-icons/ci";
+import { MdCancel } from "react-icons/md";
+import { IoTime } from "react-icons/io5";
 
 export default function ReportsSales({ dateRange, page, pageController, today }: { dateRange: DateRange | undefined, page: number, pageController: Dispatch<SetStateAction<number>>, today: Date }) {
 
@@ -29,7 +33,7 @@ export default function ReportsSales({ dateRange, page, pageController, today }:
     const netRevenue = reportsSalesOverview?.NetRevenue
     const grossRevenue = reportsSalesOverview?.GrossRevenue
     const averageOrderValue = reportsSalesOverview?.AverageOrderValue
-    const refundCount = reportsSalesOverview?.RefundCount
+    const refundRate = reportsSalesOverview?.RefundRate
 
     /**近兩季的數據 */
 
@@ -84,6 +88,7 @@ export default function ReportsSales({ dateRange, page, pageController, today }:
         queryFn: () => fetchOrderPerformance({ startDate: dateRange?.from?.toISOString(), endDate: dateRange?.to?.toISOString() }),
         ...queryOptions
     })
+    const orderPerformance = orderPerformanceQuery.data?.getReportsOrderPerformance
 
     const currentComparison = CurrentComparisonQuery.data?.getReportsSalesOverView
     const previousComparison = PreviousComparisonQuery.data?.getReportsSalesOverView
@@ -97,7 +102,8 @@ export default function ReportsSales({ dateRange, page, pageController, today }:
             GrossRevenue: KPIBasicPointer;
             NetRevenue: KPIBasicPointer;
             AverageOrderValue: KPIBasicPointer;
-            RefundCount: KPIBasicPointer;
+            RefundRate: KPIBasicPointer;
+            TotalOrders: KPIBasicPointer
         } | undefined,
         title: string
     }
@@ -106,7 +112,8 @@ export default function ReportsSales({ dateRange, page, pageController, today }:
         GrossRevenue: KPIBasicPointer;
         NetRevenue: KPIBasicPointer;
         AverageOrderValue: KPIBasicPointer;
-        RefundCount: KPIBasicPointer;
+        RefundRate: KPIBasicPointer;
+        TotalOrders: KPIBasicPointer
     } | undefined
 
     const cardList = [
@@ -131,10 +138,53 @@ export default function ReportsSales({ dateRange, page, pageController, today }:
         {
             icon: <RiLoopLeftFill />,
             title: "Revenue Count",
-            data: { current_value: refundCount?.current_value, rate: refundCount?.growth_rate },
+            data: { current_value: refundRate?.current_value, rate: refundRate?.growth_rate },
             backgroundColor: "text-red-100 bg-red-500"
         }
     ]
+
+    const orderPerformanceList = [
+        {
+            title: "Total Orders",
+            icon: <CiShoppingCart />,
+            iconStyle: 'bg-blue-100 text-blue-500',
+            subTitle: 'vs. previous period',
+            current_value: orderPerformance?.total_orders.current_value ?? 0,
+            growth_rate: orderPerformance?.total_orders.growth_rate
+
+        },
+        {
+            title: "Completed Orders",
+            icon: <CiCircleCheck />,
+            iconStyle: 'bg-green-100 text-green-500',
+            subTitle: 'vs. previous period',
+            current_value: orderPerformance?.completed_orders.current_value ?? 0,
+            growth_rate: orderPerformance?.completed_orders.growth_rate ?? 0
+
+        },
+
+        {
+            title: "Cancelled Orders",
+            icon: <MdCancel />,
+            iconStyle: 'bg-red-100 text-red-500',
+            subTitle: 'vs. previous period',
+            current_value: orderPerformance?.cancelled_orders.current_value ?? 0,
+            growth_rate: orderPerformance?.cancelled_orders.growth_rate ?? 0
+
+        },
+        {
+            title: "Average Fulfillment Time",
+            icon: <IoTime />,
+            iconStyle: 'bg-blue-100 text-blue-500',
+            subTitle: 'vs. previous period',
+            current_value: orderPerformance?.average_fulfillment_time.current_value ?? 0,
+            growth_rate: orderPerformance?.average_fulfillment_time.growth_rate ?? 0
+
+        }
+
+    ]
+
+    type orderPerformanceType = typeof orderPerformanceList[0]
     return (
         <>
             <ReportsKPICard cardList={cardList} />
@@ -148,7 +198,7 @@ export default function ReportsSales({ dateRange, page, pageController, today }:
                     <table className="mt-3 table-fixed text-sm flex-3">
                         <thead className="bg-gray-100 text-gray-700">
                             <tr>
-                                <th className="p-3 text-left rounded-t-lg">
+                                <th className="p-3 text-left ">
                                     Period
                                 </th>
                                 <th className="p-3 text-center ">
@@ -157,8 +207,14 @@ export default function ReportsSales({ dateRange, page, pageController, today }:
                                 <th className="p-3 text-center">
                                     Net Revenue
                                 </th>
-                                <th className="p-3 text-center rounded-t-lg">
+                                <th className="p-3 text-center">
+                                    Total Orders
+                                </th>
+                                <th className="p-3 text-center ">
                                     Average Order Value
+                                </th>
+                                <th className="p-3 text-center ">
+                                    Refund Rate
                                 </th>
                             </tr>
                         </thead>
@@ -168,19 +224,24 @@ export default function ReportsSales({ dateRange, page, pageController, today }:
                                 <tr
                                     key={Math.random() * 999999999}
                                     className="border-l border-r border-b border-gray-200 ">
-                                    <td className="p-3 align-middle">
+                                    <td className="p-3 text-left font-bold">
                                         <p className="text-black font-bold text-[16px]">{data.title}</p>
                                         <p className="text-gray-400 font-normal text-sm">{data.startDate.split('T')[0]} ~ {data.endDate?.split('T')[0]}</p>
                                     </td>
                                     <td className="p-3 text-center font-bold">
                                         NT$ {currencyFormatter.format(data.result?.GrossRevenue.current_value ?? 0)}
                                     </td>
-
                                     <td className="p-3 text-center font-bold">
                                         NT$ {currencyFormatter.format(data.result?.NetRevenue.current_value ?? 0)}
                                     </td>
+                                    <td className="p-3 text-center font-bold">
+                                        {data.result?.TotalOrders.current_value ?? 0}
+                                    </td>
                                     <td className=" text-center font-bold">
                                         NT$ {currencyFormatter.format(data.result?.AverageOrderValue.current_value ?? 0)}
+                                    </td>
+                                    <td className=" text-center font-bold">
+                                        {data.result?.RefundRate.current_value ?? 0}%
                                     </td>
                                 </tr>
                             ))}
@@ -195,7 +256,7 @@ export default function ReportsSales({ dateRange, page, pageController, today }:
                                 {Number(netRevenueChange) < 0 ? <FaArrowTrendDown className="text-xl text-red-700" /> : <FaArrowTrendUp className="text-4xl text-green-700" />}
                             </div>
                         </div>
-                        <p className={`text-2xl font-bold ${Number(netRevenueDifferent) < 0 ? "text-red-700" : "text-green-700"}`}>NT$ {currencyFormatter.format(netRevenueDifferent ?? 0) ?? " --.--"}</p>
+                        <p className={`text-2xl font-bold ${Number(netRevenueDifferent) < 0 ? "text-red-700" : "text-green-700"}`}>{Number(netRevenueChange) > 0 && "+"}{currencyFormatter.format(netRevenueDifferent ?? 0) ?? " --.--"}</p>
 
 
                     </div>
@@ -203,67 +264,105 @@ export default function ReportsSales({ dateRange, page, pageController, today }:
 
 
             </div>
-            <div className="p-3 bg-white rounded-lg mt-5">
-                <h1 className="text-black font-bold text-xl">
-                    Period Comparison
-                </h1>
-                <p className="text-sm text-gray-500 font-bold">Compare key metrics between the selected period and previous period</p>
 
-                <div className="flex gap-5 items-center ">
-                    <table className="mt-3 table-fixed text-sm w-full">
-                        <thead className="bg-gray-100 text-gray-700">
-                            <tr>
-                                <th className="p-3 text-left rounded-t-lg">
-                                    Month
-                                </th>
-                                <th className="p-3 text-left ">
-                                    Gross Revenue
-                                </th>
-                                <th className="p-3 text-left ">
-                                    Refunds
-                                </th>
-                                <th className="p-3 text-left">
-                                    Net Revenue
-                                </th>
-                                <th className="p-3 text-left rounded-t-lg">
-                                    Average Order Value
-                                </th>
-                            </tr>
-                        </thead>
+            <div className="flex gap-4 items-center">
+                <div className="p-3 bg-white rounded-lg mt-5 flex-3">
+                    <h1 className="text-black font-bold text-xl">
+                        Monthly Revenue Analysis
+                    </h1>
+                    <p className="text-sm text-gray-500 font-bold">Monthly revenue,refunds and net revenue in the selected period.</p>
+                    <div className="flex gap-5 items-center">
+                        <table className="mt-3 table-fixed text-sm w-full">
+                            <thead className="bg-gray-100 text-gray-700">
+                                <tr>
+                                    <th className="p-3 text-left">
+                                        Month
+                                    </th>
+                                    <th className="p-3 text-left ">
+                                        Gross Revenue
+                                    </th>
+                                    <th className="p-3 text-center">
+                                        Net Revenue
+                                    </th>
+                                    <th className="p-3 text-center">
+                                        Total Orders
+                                    </th>
+                                    <th className="p-3 text-center">
+                                        Average Order Value
+                                    </th>
+                                    <th className="p-3 text-center ">
+                                        Refunds Rate
+                                    </th>
+                                </tr>
+                            </thead>
 
-                        <tbody>
-                            {fourMonthsSalesData?.map((data: salesData, index) => {
-                                const month = subMonths(today, index)
-                                return (
-                                    <tr
-                                        key={Math.random() * 999999999}
-                                        className="border-l border-r border-b border-gray-200 ">
-                                        <td className="p-3 align-middle">
-                                            {month.getFullYear()}/{month.getMonth()}
-                                        </td>
-                                        <td className="p-3 text-left font-bold">
-                                            NT$ {currencyFormatter.format(data?.GrossRevenue.current_value ?? 0)}
-                                        </td>
-                                        <td className="p-3 text-left font-bold">
-                                            {data?.RefundCount.current_value ?? 0} 筆退款
-                                        </td>
-                                        <td className="p-3 text-left font-bold">
-                                            NT$ {currencyFormatter.format(data?.NetRevenue.current_value ?? 0)}
-                                        </td>
-                                        <td className="p-3 text-left font-bold">
-                                            NT$ {currencyFormatter.format(data?.AverageOrderValue.current_value ?? 0)}
-                                        </td>
-                                    </tr>
-                                )
-                            })}
-                        </tbody>
-                    </table>
+                            <tbody>
+                                {fourMonthsSalesData?.map((data: salesData, index) => {
+                                    const month = subMonths(today, index)
+                                    return (
+                                        <tr
+                                            key={Math.random() * 999999999}
+                                            className="border-l border-r border-b border-gray-200 ">
+                                            <td className="p-3 align-middle">
+                                                {month.getFullYear()}/{month.getMonth()}
+                                            </td>
+                                            <td className="p-3 text-left font-bold">
+                                                NT$ {currencyFormatter.format(data?.GrossRevenue.current_value ?? 0)}
+                                            </td>
+                                            <td className="p-3 text-center font-bold">
+                                                NT$ {currencyFormatter.format(data?.NetRevenue.current_value ?? 0)}
+                                            </td>
+                                            <td className="p-3 text-center font-bold">
+                                                {data?.TotalOrders.current_value ?? 0}
+                                            </td>
+                                            <td className="p-3 text-center font-bold">
+                                                NT$ {currencyFormatter.format(data?.AverageOrderValue.current_value ?? 0)}
+                                            </td>
+                                            <td className="p-3 text-center font-bold">
+                                                {data?.RefundRate.current_value ?? 0}%
+                                            </td>
+                                        </tr>
+                                    )
+                                })}
+                            </tbody>
+                        </table>
+
+
+                    </div>
 
 
                 </div>
 
+                <div className="p-3 bg-white rounded-lg mt-5 flex-1.5">
+                    <h1 className="text-black font-bold text-xl">
+                        Order Performance
+                    </h1>
+                    <p className="text-sm text-gray-500 font-bold">Order outcome and effieicney in the selected period.</p>
 
+                    <div className="">
+                        {orderPerformanceList?.map((data: orderPerformanceType) => {
+                            return (
+                                <div className="flex items-center p-3">
+                                    <div className="flex items-center gap-2">
+                                        <div className={`${data.iconStyle} text-xl rounded-full p-2`}>
+                                            {data.icon}
+                                        </div>
+                                        <div className="flex items-center justify-end border-b border-b-gray-200 p-2 gap-3">
+                                            <p className="font-bold text-sm w-50 text-left">{data.title}</p>
+                                            <p className="font-bold text-sm w-10 text-right">{data.current_value}</p>
+                                            <p className="font-bold text-xs text-gray-500 w-50 text-right">{data.subTitle}</p>
+                                            <p className={`font-bold text-sm w-10 text-right ${data?.growth_rate && data?.growth_rate < 0 ? "text-red-500" : "text-green-500"}`}>{data.growth_rate}%</p>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            )
+                        })}
+
+                    </div>
+                </div>
             </div>
+
         </>
 
     )

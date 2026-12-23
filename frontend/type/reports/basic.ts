@@ -75,7 +75,8 @@ export type fetchReportsSalesOverViewResponse = {
         GrossRevenue: KPIBasicPointer,
         NetRevenue: KPIBasicPointer,
         AverageOrderValue: KPIBasicPointer,
-        RefundCount: KPIBasicPointer
+        RefundRate: KPIBasicPointer
+        TotalOrders: KPIBasicPointer
     }
 }
 
