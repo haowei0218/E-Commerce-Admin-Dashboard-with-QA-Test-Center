@@ -1,12 +1,12 @@
 import { ReportsKPICard } from "./KPICard";
 import { card } from "../type";
-import { fetchReportsSalesOverView, fetchOrderPerformance, fetchReportsProductsOverview, fetchReportsProductsPerformanceComparsion } from "@/lib/reports";
+import { fetchReportsSalesOverView, fetchOrderPerformance, fetchReportsProductsOverview, fetchReportsProductsPerformanceComparsion, fetchReportsProductsPerformance } from "@/lib/reports";
 import { queryOptions } from "@/lib/api-hook";
 import { dataTagErrorSymbol, useQuery } from "@tanstack/react-query";
 import { DateRange } from "react-day-picker";
-import { Dispatch, SetStateAction } from "react";
+import { Dispatch, SetStateAction, useState } from "react";
 import { subMonths, addDays, startOfDay, startOfMonth, addMonths } from "date-fns";
-import { KPIBasicPointer } from "@/type/reports/basic";
+import { KPIBasicPointer, reportsProductPerformance } from "@/type/reports/basic";
 import { currencyFormatter } from "@/lib/utils";
 import { IoMdArrowDropup } from "react-icons/io";
 import { TiArrowSortedDown } from "react-icons/ti";
@@ -19,10 +19,14 @@ import { LuCrown } from "react-icons/lu";
 import { FaCoins } from "react-icons/fa";
 import { BsBox } from "react-icons/bs";
 import { BsFillTagFill } from "react-icons/bs";
+import Image from "next/image";
+import UsePagination from "@/components/Pagination";
 
 const upIcon = 'text-xl text-green-500 '
 const downIcon = 'text-xl text-red-500'
 export default function ReportsProducts({ dateRange }: { dateRange: DateRange | undefined }) {
+    const [page, setPage] = useState<number>(1)
+    const PAGE_SIZE = 4
     const reportsProductOverViewQuery = useQuery({
         queryKey: ['reports-products-overview', dateRange],
         queryFn: () => fetchReportsProductsOverview({ startDate: dateRange?.from?.toISOString(), endDate: dateRange?.to?.toISOString() }),
@@ -39,6 +43,14 @@ export default function ReportsProducts({ dateRange }: { dateRange: DateRange | 
         ...queryOptions
     })
     const reportsProductPerformanceComparsion = reportsProductPerformanceComparsionQuery.data?.getReportsProductPerformanceComparsion
+
+    const reportsProductPerformanceQuery = useQuery({
+        queryKey: ['reports-product-performance', dateRange, page],
+        queryFn: () => fetchReportsProductsPerformance({ startDate: dateRange?.from?.toISOString(), endDate: dateRange?.to?.toISOString(), page: page, pageSize: PAGE_SIZE }),
+        enabled: Boolean(dateRange),
+        ...queryOptions
+    })
+    const reportsProductPerformance = reportsProductPerformanceQuery.data?.getReportsProductPerformance.result
 
     const cardList = [
         {
@@ -79,8 +91,10 @@ export default function ReportsProducts({ dateRange }: { dateRange: DateRange | 
         },
     ]
 
-
-
+    const totalCount = reportsProductPerformanceQuery.data?.getReportsProductPerformance.total_products ?? 1
+    const totalPage = Math.ceil((totalCount / PAGE_SIZE))
+    const prevPageNumber = page * PAGE_SIZE - (PAGE_SIZE - 1) <= 0 ? 0 : page * PAGE_SIZE - (PAGE_SIZE - 1)
+    const nextPageNumber = page * PAGE_SIZE > totalCount ? totalCount : page * PAGE_SIZE
     return (
         <>
             <div className="flex items-center justify-between w-full gap-2">
@@ -161,7 +175,112 @@ export default function ReportsProducts({ dateRange }: { dateRange: DateRange | 
                 </div>
 
             </div>
+            <div className="p-3 bg-white rounded-lg mt-5 ">
+                <h1 className="text-black font-bold text-xl">
+                    Products Performance
+                </h1>
+                <div className="flex gap-5 items-center">
+                    <table className="mt-3 table-fixed text-sm w-full">
+                        <thead className="bg-gray-100 text-gray-700">
+                            <tr>
+                                <th className="p-3 text-left">
+                                    #
+                                </th>
+                                <th className="p-3 text-left ">
+                                    Product
+                                </th>
+                                <th className="p-3 text-center">
+                                    This Month
+                                </th>
+                                <th className="p-3 text-center">
+                                    Last Month
+                                </th>
+                                <th className="p-3 text-center">
+                                    Growth Rate
+                                </th>
+                                <th className="p-3 text-center">
+                                    Revenue Share
+                                </th>
+                            </tr>
+                        </thead>
 
+                        <tbody>
+                            {!reportsProductPerformance && Array.from({ length: 4 }, (_, index) => {
+                                return (
+                                    <tr
+                                        key={index}
+                                        className="border-b border-gray-200 w-full"
+                                    >
+                                        <td className="p-3">
+                                            <p className="text-blue-500 bg-blue-100 font-bold text-lg p-1.5 inline-block text-center rounded-lg w-10 h-10">{index + 1}</p>
+                                        </td>
+                                        <td key={index} className="p-3 text-left font-bold">
+                                            -----
+                                        </td>
+                                        {
+                                            Array.from({ length: 4 }, (_, index) => <td key={index} className="p-3 text-center font-bold">
+                                                -----
+                                            </td>)
+                                        }
+
+
+                                    </tr>
+                                )
+                            })
+                            }
+                            {reportsProductPerformance?.map((data: reportsProductPerformance, index) => {
+                                const growth_rate_style = data.growth_rate < 0 ? "text-red-500 bg-red-100" : "text-green-500 bg-green-100"
+                                return (
+                                    <tr
+                                        key={Math.random() * 999999999}
+                                        className="border-l border-r border-b border-gray-200 w-full">
+                                        <td className="p-3">
+                                            <p className="text-blue-500 bg-blue-100 font-bold text-lg p-1.5 inline-block text-center rounded-lg w-10 h-10">{index + 1}</p>
+                                        </td>
+                                        <td className="p-3 text-left">
+                                            <div className="flex items-items gap-4 ">
+                                                <Image src={data.product_image_url} alt="image" width={40} height={40} />
+                                                <div className="grid gpa-2 w-full">
+                                                    <p className="font-bold text-black text-[16px] whitespace-nowrap">{data.product_name}</p>
+                                                    <p className="font-bold text-gray-500 text-xs whitespace-nowrap">SKU : {data.product_sku}</p>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td className="p-3 text-center">
+                                            <div className="grid gpa-2 ">
+                                                <p className="font-bold text-black text-[16px] whitespace-nowrap">{data.current_quantity}件</p>
+                                                <p className="font-bold text-gray-500 text-sm whitespace-nowrap">NT{currencyFormatter.format(data.current_revenue)}</p>
+                                            </div>
+                                        </td>
+                                        <td className="p-3 text-center">
+                                            <div className="grid gpa-2 ">
+                                                <p className="font-bold text-black text-[16px] whitespace-nowrap">{data.previous_quantity}件</p>
+                                                <p className="font-bold text-gray-500 text-sm whitespace-nowrap">NT{currencyFormatter.format(data.previous_revenue)}</p>
+                                            </div>
+                                        </td>
+                                        <td className="p-3 flex justify-center">
+                                            <div className={`flex items-center gap-2 p-2 ${growth_rate_style} justify-center w-30 rounded-lg`}>
+                                                {data.growth_rate < 0 ? <TiArrowSortedDown size={20} /> : <IoMdArrowDropup size={20} />}
+                                                <p className={`font-bold text-[16px] whitespace-nowrap`}>{data.growth_rate}%</p>
+                                            </div>
+                                        </td>
+                                        <td className="p-3 text-center">
+                                            <p className="font-bold text-black text-[16px] whitespace-nowrap">{data.revenue_share}%</p>
+                                        </td>
+                                    </tr>
+                                )
+                            })}
+                        </tbody>
+                    </table>
+
+                </div>
+                <div className='flex justify-between items-center w-full mt-5'>
+                    <p className='text-lg text-gray-500 font-bold'>
+                        Showing {prevPageNumber} - {nextPageNumber} of {totalCount} Result
+                    </p>
+                    <UsePagination totalPage={totalPage} PAGE={page} setPageFn={setPage} />
+                </div>
+            </div>
         </>
 
     )

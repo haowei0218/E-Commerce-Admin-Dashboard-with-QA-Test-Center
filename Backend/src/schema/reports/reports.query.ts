@@ -26,7 +26,7 @@ export const ReportsQuery = gql`
         getReportsOrderPerformance(input:OverViewPayload):OrderPerformanceResponse
         getReportsProductPerformanceOverView(input:OverViewPayload):ProductPerformanceViewKPIResponse
         getReportsProductPerformanceComparsion(input:OverViewPayload):ProductPerformanceComparsionResponse
-        getReportsProductPerformance(input:OverViewPayload):ProductPerformanceResponse
+        getReportsProductPerformance(input:ReportsDailyRevenuePayload):ProductPerformanceResponse
         getReportsCustomersOverView(input:OverViewPayload):ReportsCustomersOverViewResponse
         getReportsCustomerSegmentation(input:OverViewPayload):ReportsCustomerSegmentationResponse
         getReportsCustomersAnalyzeConsumptionFrequency(input:OverViewPayload):ReportsCustomersAnalyzeConsumptionFrequencyResponse

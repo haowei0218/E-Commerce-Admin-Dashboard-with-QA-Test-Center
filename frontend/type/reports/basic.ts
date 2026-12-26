@@ -207,5 +207,6 @@ export type reportsProductPerformance = {
 export type fetchReportsProductPerformanceResponse = {
   getReportsProductPerformance: {
     result: reportsProductPerformance[];
+    total_products: number;
   };
 };

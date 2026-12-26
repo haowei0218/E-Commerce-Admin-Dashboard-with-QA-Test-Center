@@ -17,6 +17,8 @@ export type ReportsDailyRevenuePayload = {
     pageSize:number
 }
 
+
+
 export type OverViewResponse = {
     NetRevenue: KPIBasicPointer
     TotalOrders: KPIBasicPointer

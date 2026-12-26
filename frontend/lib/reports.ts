@@ -166,7 +166,7 @@ export async function fetchReportsProductsPerformanceComparsion(
 }
 
 export async function fetchReportsProductsPerformance(
-  payload: OverViewPayload,
+  payload: ReportsDailyRevenuePayload,
 ): Promise<Response["GetReportsProductsPerformance"]> {
   const result = await fetchAPI<"GetReportsProductsPerformance">(
     apiUrl,

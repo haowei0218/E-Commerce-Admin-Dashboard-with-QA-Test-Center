@@ -269,7 +269,7 @@ export const GET_REPORTS_PRODUCTS_PERFORMANCE_COMPARSION = /* GraphQL */ `
 `;
 
 export const GET_REPORTS_PRODUCTS_PERFORMANCE = /* GraphQL */ `
-  query GetReportsProductPerformance($input: OverViewPayload) {
+  query GetReportsProductPerformance($input: ReportsDailyRevenuePayload) {
     getReportsProductPerformance(input: $input) {
       result {
         product_id
@@ -283,6 +283,7 @@ export const GET_REPORTS_PRODUCTS_PERFORMANCE = /* GraphQL */ `
         growth_rate
         revenue_share
       }
+      total_products
     }
   }
 `;

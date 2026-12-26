@@ -75,5 +75,5 @@ export type APIPayload = {
   GetReportsConversionRate: { input: OverViewPayload };
   GetReportsProductsOverView: { input: OverViewPayload };
   GetReportsProductsPerformanceComparsion: { input: OverViewPayload };
-  GetReportsProductsPerformance:{input:OverViewPayload}
+  GetReportsProductsPerformance:{input:ReportsDailyRevenuePayload}
 };
